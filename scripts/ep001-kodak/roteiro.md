@@ -67,7 +67,7 @@ Mas o verdadeiro golpe de mestre veio depois. O preço da câmera foi caindo: vi
 <!-- imagem: criancas-e-kodak-1890.jpg | aproximar -->
 A Kodak tinha entendido onde estava o dinheiro. A câmera era a porta de entrada. O lucro morava no filme. <!-- imagem: kodak-girl-1909.jpg | afastar | inteira --> Cada aniversário, cada casamento, cada viagem de férias consumia mais um rolo. E cada rolo voltava para ser revelado.
 
-<!-- imagem: anuncio-kodak-girl-1914.jpg | aproximar | inteira -->
+<!-- imagem: anuncio-kodak-1900.jpg | afastar | inteira -->
 Guarde esse detalhe. Ele construiu o império. E também o condenou.
 
 <!-- fontes: F16 -->

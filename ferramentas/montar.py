@@ -284,7 +284,7 @@ def conferir_imagens(cenas, pasta_img):
         raise Erro("imagem lisa, sem conteúdo (provisória?): " + ", ".join(lisas))
 
 
-def renderizar(cenas, legendas, pasta_img, partes, largura, altura, fps, cores):
+def renderizar(cenas, legendas, pasta_img, partes, largura, altura, fps, cores, desenho=Desenho):
     """Renderiza uma cena por vez e reaproveita as que não mudaram. Devolve os arquivos."""
     partes.mkdir(parents=True, exist_ok=True)
     fonte = achar_fonte()
@@ -295,7 +295,7 @@ def renderizar(cenas, legendas, pasta_img, partes, largura, altura, fps, cores):
     k = round(FUSAO * fps)
     for num, cena in enumerate(cenas):
         n = cena["quadros"]
-        d = Desenho(largura, altura, fps, cores)
+        d = desenho(largura, altura, fps, cores)
         entradas, extra = [], b""
         if cena["tipo"] == "imagem":
             img = pasta_img / cena["arquivo"]
@@ -350,12 +350,12 @@ def renderizar(cenas, legendas, pasta_img, partes, largura, altura, fps, cores):
 
 # ---------- som e arquivo final ----------
 
-def juntar(prontos, partes, narracao, trilha, total, saida):
+def juntar(prontos, partes, narracao, trilha, total, saida, abertura=ABERTURA):
     (partes / "lista.txt").write_text("".join(f"file '{p}'\n" for p in prontos), encoding="utf-8")
     cmd = ["ffmpeg", "-nostdin", "-y", "-v", "error", "-f", "concat", "-safe", "0",
            "-i", partes / "lista.txt", "-i", narracao]
     estereo = "aresample=48000,aformat=channel_layouts=stereo"
-    grafo = f"[1:a]{estereo},adelay={round(ABERTURA * 1000)}:all=1,apad,atrim=0:{total:.3f}"
+    grafo = f"[1:a]{estereo},adelay={round(abertura * 1000)}:all=1,apad,atrim=0:{total:.3f}"
     if trilha:
         cmd += ["-stream_loop", "-1", "-i", trilha]
         # a trilha é nivelada baixa e abaixa ainda mais enquanto há voz
