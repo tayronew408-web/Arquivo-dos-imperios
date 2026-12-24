@@ -1,8 +1,21 @@
 #!/usr/bin/env bash
 # ARQUIVO DOS IMPERIOS - Etapa 1: inspecao do ambiente e estrutura inicial.
 # Nao instala nada, nao apaga e nao sobrescreve arquivos existentes.
-# So escreve dentro da pasta do projeto. Uso: bash ferramentas/etapa1.sh (repetir e seguro)
+# So escreve dentro da pasta do projeto. Repetir e seguro.
 set -u
+ajuda(){
+  echo "Uso: bash etapa1.sh [--com-720p]"
+  echo "  --com-720p  testa a renderizacao em 720p antes; se falhar, pula o teste pesado em 1080p"
+  echo "  --ajuda     mostra esta mensagem"
+}
+COM720=nao
+for a in "$@"; do
+  case $a in
+    --com-720p) COM720=sim ;;
+    --ajuda|-h|--help) ajuda; exit 0 ;;
+    *) echo "ERRO: opcao desconhecida: $a" >&2; ajuda >&2; exit 2 ;;
+  esac
+done
 BASE="$HOME/NEXORBIN"
 RAIZ="$BASE/arquivo-dos-imperios"
 # rodando de dentro do repositorio clonado, usa a propria pasta do repositorio
@@ -52,14 +65,19 @@ diz "- Pasta NEXORBIN ja existia: $BASE_EXISTIA"
 
 diz ""
 diz "## Ferramentas"
+FFMPEG_ABRE=nao
 for c in python3 node ffmpeg ffprobe edge-tts; do
-  if command -v "$c" >/dev/null 2>&1; then
-    case $c in
-      ff*) v=$("$c" -version 2>/dev/null | head -n 1 | cut -d' ' -f1-3) ;;
-      *) v=$("$c" --version 2>&1 | head -n 1) ;;
-    esac
+  if ! command -v "$c" >/dev/null 2>&1; then falha "$c nao encontrado"; continue; fi
+  case $c in ff*) op=-version ;; *) op=--version ;; esac
+  if v=$("$c" "$op" 2>&1); then
+    v=$(head -n 1 <<<"$v")
+    case $c in ff*) v=$(cut -d' ' -f1-3 <<<"$v") ;; esac
     ok "$c: $v"
-  else falha "$c nao encontrado"; fi
+    [ "$c" = ffmpeg ] && FFMPEG_ABRE=sim
+  else
+    falha "$c esta instalado, mas nao abre: $(tail -n 1 <<<"$v")"
+    { echo "== $c $op"; echo "$v"; } >>"$LOG"
+  fi
 done
 for m in PIL numpy; do
   if v=$(python3 -c "import $m;print($m.__version__)" 2>/dev/null); then ok "Python $m: $v"
@@ -68,24 +86,66 @@ done
 
 diz ""
 diz "## Recursos do FFmpeg"
-if command -v ffmpeg >/dev/null 2>&1; then
-  ENC=$(ffmpeg -hide_banner -encoders 2>/dev/null)
-  FIL=$(ffmpeg -hide_banner -filters 2>/dev/null)
-  for e in libx264 aac; do
-    if grep -qw "$e" <<<"$ENC"; then ok "codificador $e"; else falha "codificador $e"; fi
-  done
-  for f in zoompan xfade subtitles drawtext loudnorm sidechaincompress; do
-    if grep -qw "$f" <<<"$FIL"; then ok "filtro $f"; else aviso "filtro $f ausente"; fi
-  done
-  T0=$(date +%s)
-  if ffmpeg -nostdin -y -v error -f lavfi -i "testsrc2=s=1920x1080:r=30:d=10" \
-     -vf "zoompan=z='1+0.0005*on':d=1:s=1920x1080:fps=30,format=yuv420p" \
-     -c:v libx264 -preset veryfast -crf 21 "$TV" 2>>"$LOG"; then
-    SEG=$(( $(date +%s)-T0 )); [ "$SEG" -lt 1 ] && SEG=1
-    ok "teste 1080p: 10 s de video renderizados em cerca de $SEG s"
+# explica em portugues a causa provavel; $1 = codigo de saida, $2 = mensagens do ffmpeg
+causa(){
+  case $2 in
+    *"Unknown encoder"*|*"ncoder not found"*) echo "o FFmpeg instalado nao tem o codificador de video pedido" ;;
+    *"No such filter"*|*"ilter not found"*) echo "o FFmpeg instalado nao tem um dos filtros pedidos" ;;
+    *"No space left"*) echo "acabou o espaco livre no celular" ;;
+    *"annot allocate memory"*|*"malloc"*) echo "faltou memoria; feche outros aplicativos e tente de novo" ;;
+    *"CANNOT LINK"*|*"shared librar"*) echo "uma biblioteca usada pelo FFmpeg esta ausente ou em versao incompativel" ;;
+    *"ermission denied"*) echo "sem permissao para gravar na pasta do projeto" ;;
+    *) if [ "$1" -eq 137 ]; then echo "o sistema encerrou o FFmpeg, em geral por falta de memoria ou limite do Android"
+       else echo "causa nao identificada"; fi ;;
+  esac
+}
+# renderiza 10 s de teste; $1 = nome, $2 = tamanho. Deixa a duracao em SEG
+renderizar(){
+  local t0 msg rc
+  t0=$(date +%s)
+  msg=$(ffmpeg -nostdin -y -v error -f lavfi -i "testsrc2=s=$2:r=30:d=10" \
+    -vf "zoompan=z='1+0.0005*on':d=1:s=$2:fps=30,format=yuv420p" \
+    -c:v libx264 -preset veryfast -crf 21 "$TV" 2>&1)
+  rc=$?
+  SEG=$(( $(date +%s)-t0 )); [ "$SEG" -lt 1 ] && SEG=1
+  if [ "$rc" -eq 0 ] && [ -s "$TV" ]; then
+    ok "teste $1: 10 s de video renderizados em cerca de $SEG s"; return 0
+  fi
+  { echo "== teste $1 (codigo $rc)"; echo "$msg"; } >>"$LOG"
+  falha "teste de renderizacao $1 (codigo $rc): $(causa "$rc" "$msg")"
+  if [ -n "$msg" ]; then diz "  - Mensagem do FFmpeg: $(tail -n 1 <<<"$msg" | cut -c1-300)"; fi
+  diz "  - Detalhes: logs/${LOG##*/}"
+  return 1
+}
+# lista os nomes disponiveis (segunda coluna); $1 = -encoders ou -filters
+nomes(){
+  local saida
+  if saida=$(ffmpeg -hide_banner "$1" 2>>"$LOG"); then awk '{print $2}' <<<"$saida"; else return 1; fi
+}
+if [ "$FFMPEG_ABRE" = sim ]; then
+  AUSENTES=""
+  if ENC=$(nomes -encoders); then
+    for e in "libx264:video H.264" "aac:audio AAC"; do
+      if grep -qx "${e%%:*}" <<<"$ENC"; then ok "codificador ${e%%:*}"
+      else falha "codificador ${e%%:*} ausente (${e#*:})"; AUSENTES="$AUSENTES ${e%%:*}"; fi
+    done
+  else falha "o FFmpeg nao conseguiu listar os codificadores (detalhes em logs/${LOG##*/})"; fi
+  if FIL=$(nomes -filters); then
+    for f in "zoompan:movimento de camera" "xfade:transicoes" "subtitles:legendas" \
+             "drawtext:textos na tela" "loudnorm:volume uniforme" \
+             "sidechaincompress:baixar a trilha durante a voz"; do
+      if grep -qx "${f%%:*}" <<<"$FIL"; then ok "filtro ${f%%:*}"
+      else aviso "filtro ${f%%:*} ausente (${f#*:})"; AUSENTES="$AUSENTES ${f%%:*}"; fi
+    done
+  else falha "o FFmpeg nao conseguiu listar os filtros (detalhes em logs/${LOG##*/})"; fi
+  [ -z "$AUSENTES" ] || diz "- Ausentes no FFmpeg:$AUSENTES. Nada foi instalado; traga este relatorio para avaliar."
+
+  if [ "$COM720" = sim ] && ! renderizar 720p 1280x720; then
+    aviso "teste 1080p pulado, porque o de 720p falhou"
+  elif renderizar 1080p 1920x1080; then
     diz "- Estimativa para 12 min: cerca de $(( SEG*72/60 )) min (aproximada; legendas e transicoes aumentam)"
-  else falha "teste de renderizacao 1080p (detalhes em logs/)"; fi
-fi
+  fi
+else diz "- Testes pulados: o FFmpeg nao esta disponivel (veja Ferramentas)"; fi
 
 diz ""
 diz "## Narracao ($VOZ)"
