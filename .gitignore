@@ -13,6 +13,9 @@
 *.webp
 *.tif
 *.tiff
+# Refeitos pelo narrar.py a cada execução
+narration/*/linha-do-tempo.json
+subtitles/*/*.srt
 # Modelos de voz
 *.onnx
 *.onnx.json
