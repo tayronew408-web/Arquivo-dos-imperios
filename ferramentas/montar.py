@@ -238,14 +238,14 @@ class Desenho:
                 "esquerda": ("1.1", f"(iw-iw/zoom)*(1-{p})"), "direita": ("1.1", f"(iw-iw/zoom)*{p}"),
                 "parado": ("1", "0")}[mov]
         return (pre + f"format=yuv444p,zoompan=z='{z}':x='{x}':y='{cy}':d={n}"
-                f":s={self.w}x{self.h}:fps={self.fps}{self.sombra()},format=yuv420p[base]")
+                f":s={self.w}x{self.h}:fps={self.fps},format=yuv420p[mov];"
+                f"color=black:s={self.w}x{self.h}:r={self.fps},trim=end_frame=1,format=yuva420p,"
+                f"geq=lum=0:cb=128:cr=128:a='255*{self.sombra()}'[sombra];"
+                f"[mov][sombra]overlay=repeatlast=1,format=yuv420p[base]")
 
     def sombra(self):
         """Escurece aos poucos o pé da foto, para a legenda branca aparecer em fundo claro."""
-        passos, topo = 16, 0.70
-        return "".join(
-            f",drawbox=x=0:y={round(self.h * (topo + (1 - topo) * k / passos))}:w=iw:h=ih"
-            f":color=black@0.07:t=fill" for k in range(passos))
+        return "0.72*clip((Y/H-0.66)/0.22,0,1)"
 
     def legendas(self, cena, legendas):
         """Desenha as legendas da cena, quadro a quadro."""

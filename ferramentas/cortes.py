@@ -55,12 +55,7 @@ class Vertical(montar.Desenho):
 
     def sombra(self):
         """Escurece aos poucos o alto e o pé, para o título e a legenda aparecerem em qualquer foto."""
-        passos, f = 14, []
-        for k in range(passos):
-            topo, pe = round(self.h * 0.26 * (1 - k / passos)), round(self.h * (0.60 + 0.12 * k / passos))
-            f += [f",drawbox=x=0:y=0:w=iw:h={topo}:color=black@0.1:t=fill",
-                  f",drawbox=x=0:y={pe}:w=iw:h=ih:color=black@0.09:t=fill"]
-        return "".join(f)
+        return "max(0.85*clip((0.29-Y/H)/0.10,0,1),0.72*clip((Y/H-0.58)/0.12,0,1))"
 
     def legendas(self, cena, legendas):
         a0, n, f = cena["quadro"], cena["quadros"], []
