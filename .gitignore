@@ -20,6 +20,8 @@
 logs/*
 !logs/.gitkeep
 reports/etapa1-*.md
+previews/teste-voz/
+*.parcial
 __pycache__/
 
 # Segredos nunca entram no repositório

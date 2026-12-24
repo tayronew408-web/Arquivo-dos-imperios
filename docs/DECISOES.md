@@ -7,6 +7,7 @@
 | 2026-12-24 | Pastas por tipo, com uma subpasta por episódio | Atende à estrutura pedida e à regra de uma pasta de trabalho por episódio |
 | 2026-12-24 | Legendas a partir dos tempos da narração | Evita rodar transcrição por IA no celular |
 | 2026-12-24 | O verificador cobra a presença das imagens no celular; no GitHub usa `--sem-midia` | As imagens não são enviadas ao GitHub, então lá elas sempre faltariam |
+| 2026-12-24 | O nome do áudio de cada capítulo leva um código do texto e da voz | Refaz só o que mudou, guarda versões antigas e permite trocar a ordem dos capítulos |
 
 ## Revisão com o ChatGPT
 
