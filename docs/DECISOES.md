@@ -10,6 +10,7 @@
 | 2026-12-24 | O nome do áudio de cada capítulo leva um código do texto e da voz | Refaz só o que mudou, guarda versões antigas e permite trocar a ordem dos capítulos |
 | 2026-12-24 | Roteiro da Kodak aprovado pelo dono | Texto narrado do PR 5; as cenas foram marcadas depois, sem mudar a narração |
 | 2026-12-24 | Thumbnail da Kodak aprovada pelo dono: torre e "ELA VIU O FIM CHEGAR" | A aprovação vale para a capa, não para o vídeo nem para os merges |
+| 2026-12-24 | Prévia da Kodak aprovada pelo dono: voz, ritmo e legendas | Gerada no celular dele, em 720p, em 47 s. Falta a trilha; os merges têm autorização própria |
 
 ## Revisão com o ChatGPT
 
