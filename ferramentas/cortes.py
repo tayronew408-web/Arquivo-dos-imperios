@@ -50,11 +50,17 @@ class Vertical(montar.Desenho):
         return ",".join(f) + "[base]"
 
     def imagem(self, cena, proporcao, so_ultimo=False):
-        # foto deitada aparece inteira, sobre ela mesma desfocada; em pé, ocupa a tela
-        return super().imagem({**cena, "inteira": proporcao > 0.9}, proporcao, so_ultimo)
+        # a foto aparece inteira, sobre ela mesma desfocada; só a bem estreita ocupa a tela
+        return super().imagem({**cena, "inteira": proporcao > 0.62}, proporcao, so_ultimo)
 
     def sombra(self):
-        return ""  # a legenda fica fora da foto ou tem contorno mais grosso
+        """Escurece aos poucos o alto e o pé, para o título e a legenda aparecerem em qualquer foto."""
+        passos, f = 14, []
+        for k in range(passos):
+            topo, pe = round(self.h * 0.26 * (1 - k / passos)), round(self.h * (0.60 + 0.12 * k / passos))
+            f += [f",drawbox=x=0:y=0:w=iw:h={topo}:color=black@0.1:t=fill",
+                  f",drawbox=x=0:y={pe}:w=iw:h=ih:color=black@0.09:t=fill"]
+        return "".join(f)
 
     def legendas(self, cena, legendas):
         a0, n, f = cena["quadro"], cena["quadros"], []
