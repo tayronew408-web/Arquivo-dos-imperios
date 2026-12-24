@@ -160,9 +160,16 @@ class Episodio(unittest.TestCase):
         self.recusa("rode o narrar.py de novo")
 
     @unittest.skipUnless(tem_ffmpeg(), "sem FFmpeg ou sem fonte de letra")
+    def test_imagem_provisoria_e_recusada(self):
+        for nome, fonte in {"larga.png": "testsrc=s=400x225", "retrato.png": "color=c=gray:s=200x400"}.items():
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", fonte,
+                            "-frames:v", "1", str(self.assets / nome)], check=True)
+        self.recusa(r"imagem lisa.*: retrato\.png$")
+
+    @unittest.skipUnless(tem_ffmpeg(), "sem FFmpeg ou sem fonte de letra")
     def test_da_previa_ao_video_completo(self):
         for nome, tam in {"larga.png": "400x225", "retrato.png": "200x400"}.items():
-            subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"color=c=teal:s={tam}",
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", f"testsrc=s={tam}",
                             "-frames:v", "1", str(self.assets / nome)], check=True)
         trilha = self.raiz / "music/a.wav"
         with wave.open(str(trilha), "wb") as w:  # 3 s, mais curta que o vídeo: precisa repetir
@@ -182,6 +189,16 @@ class Episodio(unittest.TestCase):
         linha = json.loads((self.voz / "linha-do-tempo.json").read_text(encoding="utf-8"))
         self.assertAlmostEqual(self.medir(final), m.ABERTURA + linha["duracao"] + m.ENCERRAMENTO, delta=0.15)
         self.assertEqual(self.pretos(final), [])
+
+        # prévia feita com outra narração não pode ser aprovada
+        registro = previa.with_suffix(".json")
+        guardado = registro.read_text(encoding="utf-8")
+        registro.write_text('{"narracao": ["antiga"]}', encoding="utf-8")
+        self.recusa("versão antiga", "--aprovar")
+        self.recusa("versão antiga", "--completo")
+        registro.unlink()
+        self.recusa("versão antiga", "--aprovar")
+        registro.write_text(guardado, encoding="utf-8")
 
         # outra prévia derruba a aprovação antiga
         previa.write_bytes(previa.read_bytes() + b"x")

@@ -238,7 +238,14 @@ class Desenho:
                 "esquerda": ("1.1", f"(iw-iw/zoom)*(1-{p})"), "direita": ("1.1", f"(iw-iw/zoom)*{p}"),
                 "parado": ("1", "0")}[mov]
         return (pre + f"format=yuv444p,zoompan=z='{z}':x='{x}':y='{cy}':d={n}"
-                f":s={self.w}x{self.h}:fps={self.fps},format=yuv420p[base]")
+                f":s={self.w}x{self.h}:fps={self.fps},format=yuv420p[mov];"
+                f"color=black:s={self.w}x{self.h}:r={self.fps},trim=end_frame=1,format=yuva420p,"
+                f"geq=lum=0:cb=128:cr=128:a='255*{self.sombra()}'[sombra];"
+                f"[mov][sombra]overlay=repeatlast=1,format=yuv420p[base]")
+
+    def sombra(self):
+        """Escurece aos poucos o pé da foto, para a legenda branca aparecer em fundo claro."""
+        return "0.72*clip((Y/H-0.66)/0.22,0,1)"
 
     def legendas(self, cena, legendas):
         """Desenha as legendas da cena, quadro a quadro."""
@@ -263,7 +270,21 @@ def estender(legendas):
             for k, (i, f, t) in enumerate(legendas)]
 
 
-def renderizar(cenas, legendas, pasta_img, partes, largura, altura, fps, cores):
+def conferir_imagens(cenas, pasta_img):
+    """Recusa imagem lisa: costuma ser um quadro provisório esquecido na pasta."""
+    lisas = []
+    for nome in sorted({c["arquivo"] for c in cenas if c["tipo"] == "imagem"}):
+        r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", str(pasta_img / nome), "-frames:v", "1",
+                            "-vf", "scale=64:64,format=gray", "-f", "rawvideo", "-"], capture_output=True)
+        if r.returncode or not r.stdout:
+            raise Erro(f"o FFmpeg não leu a imagem {nome}")
+        if max(r.stdout) - min(r.stdout) < 16:
+            lisas.append(nome)
+    if lisas:
+        raise Erro("imagem lisa, sem conteúdo (provisória?): " + ", ".join(lisas))
+
+
+def renderizar(cenas, legendas, pasta_img, partes, largura, altura, fps, cores, desenho=Desenho):
     """Renderiza uma cena por vez e reaproveita as que não mudaram. Devolve os arquivos."""
     partes.mkdir(parents=True, exist_ok=True)
     fonte = achar_fonte()
@@ -274,7 +295,7 @@ def renderizar(cenas, legendas, pasta_img, partes, largura, altura, fps, cores):
     k = round(FUSAO * fps)
     for num, cena in enumerate(cenas):
         n = cena["quadros"]
-        d = Desenho(largura, altura, fps, cores)
+        d = desenho(largura, altura, fps, cores)
         entradas, extra = [], b""
         if cena["tipo"] == "imagem":
             img = pasta_img / cena["arquivo"]
@@ -329,12 +350,12 @@ def renderizar(cenas, legendas, pasta_img, partes, largura, altura, fps, cores):
 
 # ---------- som e arquivo final ----------
 
-def juntar(prontos, partes, narracao, trilha, total, saida):
+def juntar(prontos, partes, narracao, trilha, total, saida, abertura=ABERTURA):
     (partes / "lista.txt").write_text("".join(f"file '{p}'\n" for p in prontos), encoding="utf-8")
     cmd = ["ffmpeg", "-nostdin", "-y", "-v", "error", "-f", "concat", "-safe", "0",
            "-i", partes / "lista.txt", "-i", narracao]
     estereo = "aresample=48000,aformat=channel_layouts=stereo"
-    grafo = f"[1:a]{estereo},adelay={round(ABERTURA * 1000)}:all=1,apad,atrim=0:{total:.3f}"
+    grafo = f"[1:a]{estereo},adelay={round(abertura * 1000)}:all=1,apad,atrim=0:{total:.3f}"
     if trilha:
         cmd += ["-stream_loop", "-1", "-i", trilha]
         # a trilha é nivelada baixa e abaixa ainda mais enquanto há voz
@@ -404,9 +425,23 @@ def main(argv=None):
         previa, aprovacao = RAIZ / "previews" / ep / "previa.mp4", RAIZ / "reports" / f"aprovacao-{ep}.json"
         saida = RAIZ / "renders" / ep / f"{ep}.mp4" if args.completo else previa
 
+        registro = previa.with_suffix(".json")
+
+    def conferir_previa():
+        """A prévia precisa ter sido feita com o roteiro e a voz de agora."""
+        capitulos = narrar.ler_roteiro(roteiro)
+        atual = [narrar.nome_do_capitulo(t, x, config["voz"]) for t, x in capitulos]
+        try:
+            usada = json.loads(registro.read_text(encoding="utf-8"))["narracao"]
+        except FileNotFoundError:
+            usada = None
+        if usada != atual:
+            raise Erro("a prévia é de uma versão antiga do roteiro ou da voz; gere outra e assista")
+
     if args.aprovar:
         if not previa.is_file():
             raise Erro("ainda não há prévia para aprovar")
+        conferir_previa()
         aprovacao.parent.mkdir(parents=True, exist_ok=True)
         aprovacao.write_text(json.dumps({"episodio": ep, "data": datetime.now().isoformat("T", "seconds"),
                                          "previa_sha256": impressao(previa)}, indent=2) + "\n",
@@ -421,6 +456,7 @@ def main(argv=None):
                        "e rode com --aprovar") from None
         if not previa.is_file() or impressao(previa) != aprovada:
             raise Erro("a prévia mudou depois da aprovação; assista à atual e rode com --aprovar")
+        conferir_previa()
 
     cenas, legendas, fim = planejar(roteiro, pasta_voz, config["voz"])
     if args.teste:
@@ -468,6 +504,8 @@ def main(argv=None):
         cenas = [c for c in cenas if c["inicio"] <= total - CENA_MINIMA]
         cenas[-1]["quadros"] = round(total * fps) - cenas[-1]["quadro"]
         print(f"Prévia: primeiros {minutos(total)}")
+    if not args.teste:
+        conferir_imagens(cenas, pasta_img)
     altura = args.altura or config["video"]["altura"]
     largura = altura * 16 // 9
     prontos = renderizar(cenas, [] if args.sem_legendas else estender(legendas), pasta_img, partes,
@@ -477,6 +515,9 @@ def main(argv=None):
                      args.trilha and args.trilha.resolve(), total, saida)
     conferir_video(parcial, largura, altura, total)
     parcial.replace(saida)
+    if not (args.teste or args.completo):
+        nomes = [narrar.nome_do_capitulo(t, x, config["voz"]) for t, x in narrar.ler_roteiro(roteiro)]
+        narrar.gravar(registro, (json.dumps({"narracao": nomes}, indent=2) + "\n").encode())
     print(f"Vídeo pronto: {saida.relative_to(RAIZ)} ({largura}x{altura}, {minutos(total)})")
     return 0
 

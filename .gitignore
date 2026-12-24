@@ -16,6 +16,7 @@
 # Refeitos pelo narrar.py a cada execução
 narration/*/linha-do-tempo.json
 subtitles/*/*.srt
+previews/*/previa.json
 # Modelos de voz
 *.onnx
 *.onnx.json

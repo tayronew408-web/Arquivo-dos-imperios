@@ -1,4 +1,4 @@
-# Arquivo dos Impérios
+# Arquivos do Império
 
 **Dinheiro • Poder • Negócios • História**
 
