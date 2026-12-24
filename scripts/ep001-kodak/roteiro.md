@@ -34,14 +34,14 @@ A Kodak viu a tempestade. Mediu a tempestade. Gastou fortunas para enfrentá-la.
 George Eastman nasceu em 1854, no interior do estado de Nova York. Perdeu o pai ainda menino. Aos catorze anos, deixou a escola para ajudar a mãe e as irmãs. O primeiro emprego pagava três dólares por semana.
 
 <!-- fontes: F09 -->
-<!-- cartao: A carga de cavalo | Tripé, placas de vidro, produtos químicos, tanques, água e uma tenda -->
-Aos vinte e quatro, já funcionário de um banco, ele planejou uma viagem e comprou uma câmera para registrá-la. Descobriu que fotografar exigia um tripé pesado, placas de vidro, produtos químicos, tanques, um jarro de água e até uma tenda. Nas palavras dele, era uma carga de cavalo.
+<!-- cartao: Uma viagem, uma câmera | O plano de um funcionário de banco -->
+Aos vinte e quatro, já funcionário de um banco, ele planejou uma viagem e comprou uma câmera para registrá-la. <!-- cartao: A carga de cavalo | Tripé, placas de vidro, produtos químicos, tanques, água e uma tenda --> Descobriu que fotografar exigia um tripé pesado, placas de vidro, produtos químicos, tanques, um jarro de água e até uma tenda. Nas palavras dele, era uma carga de cavalo.
 
 <!-- imagem: eastman-nadar-1890.jpg | afastar | inteira -->
 A viagem nunca aconteceu. A obsessão, sim.
 
 <!-- fontes: F10 -->
-Eastman passava o dia no banco e a noite na cozinha da mãe, testando fórmulas. Às vezes dormia no chão, ao lado do fogão. Em 1880, alugou um andar em Rochester e começou a fabricar placas secas, muito mais fáceis de usar.
+Eastman passava o dia no banco e a noite na cozinha da mãe, testando fórmulas. Às vezes dormia no chão, ao lado do fogão. <!-- cartao: 1880 | Um andar alugado em Rochester e as primeiras placas secas --> Em 1880, alugou um andar em Rochester e começou a fabricar placas secas, muito mais fáceis de usar.
 
 <!-- fontes: F11 -->
 <!-- cartao: O último dólar | O que sobrou foi a reputação -->
@@ -134,8 +134,8 @@ A primeira, as copiadoras. Os aparelhos eram excelentes. Mas a Xerox contra-atac
 A segunda, os remédios. Em 1988, a Kodak pagou cinco bilhões e cem milhões de dólares pelo laboratório Sterling. A dívida pesou, os resultados não vieram, e seis anos depois o negócio foi desfeito.
 
 <!-- fontes: F25 -->
-<!-- cartao: 925 milhões de dólares | Pagos à Polaroid em 1991 -->
-No meio do caminho, uma derrota nos tribunais. A Kodak tinha entrado no mercado de fotos instantâneas, e a Polaroid a acusou de violar patentes. Venceu. A Kodak teve de abandonar o negócio e, em 1991, pagou novecentos e vinte e cinco milhões de dólares.
+<!-- cartao: Polaroid contra Kodak | A disputa das fotos instantâneas -->
+No meio do caminho, uma derrota nos tribunais. A Kodak tinha entrado no mercado de fotos instantâneas, e a Polaroid a acusou de violar patentes. Venceu. <!-- cartao: 925 milhões de dólares | Pagos à Polaroid em 1991 --> A Kodak teve de abandonar o negócio e, em 1991, pagou novecentos e vinte e cinco milhões de dólares.
 
 <!-- fontes: F26 -->
 <!-- cartao: 145.300 funcionários | O auge da Kodak, em 1988 -->
@@ -169,7 +169,7 @@ E havia algo pior. Quem comprava uma câmera digital não comprava mais filme. O
 
 <!-- fontes: F31 -->
 <!-- cartao: A armadilha | Menos rolos vendidos, cada um mais caro -->
-Willy Shih, que presidiu a área digital da Kodak, descreveu a armadilha. Encolher uma fábrica gigante é muito difícil. Com menos rolos vendidos, cada um custa mais caro. Abandonar o filme cedo demais significaria abrir mão de bilhões em lucro. Esperar significava ver esse lucro evaporar.
+Willy Shih, que presidiu a área digital da Kodak, descreveu a armadilha. Encolher uma fábrica gigante é muito difícil. Com menos rolos vendidos, cada um custa mais caro. <!-- imagem: kodak-park-1900.jpg | esquerda --> Abandonar o filme cedo demais significaria abrir mão de bilhões em lucro. Esperar significava ver esse lucro evaporar.
 
 <!-- fontes: F39 -->
 <!-- cartao: Kodak e Fuji | A mesma química, dois caminhos -->
@@ -211,7 +211,7 @@ E então, em 2026, as vendas cresceram. O setor que mais avançou foi o de mater
 
 <!-- fontes: F06, F38 -->
 <!-- imagem: fabrica-state-street-1900.jpg | esquerda -->
-A lição que costumam tirar da Kodak é confortável: basta enxergar o futuro para sobreviver a ele. A história real é mais dura. A Kodak enxergou. Investiu. Chegou a liderar. Mas nada do que encontrou pagava as contas como o filme pagava.
+A lição que costumam tirar da Kodak é confortável: basta enxergar o futuro para sobreviver a ele. <!-- imagem: chamine-kodak-1905.jpg | afastar | preencher --> A história real é mais dura. A Kodak enxergou. Investiu. Chegou a liderar. Mas nada do que encontrou pagava as contas como o filme pagava.
 
 <!-- imagem: homem-com-kodak-1889.jpg | afastar | inteira -->
 O império não caiu porque deixou de ver o futuro. Caiu porque, naquele futuro, o negócio que o fez rico não tinha lugar.
