@@ -6,7 +6,7 @@ Sistema de produção de documentários para o YouTube, em português brasileiro
 
 > Todo império tem uma história. Nem todas foram contadas.
 
-**Situação:** gera narração e legendas. Ainda não monta vídeos; veja o [plano](docs/PLANO.md).
+**Situação:** gera narração, legendas e vídeo a partir do roteiro. Falta produzir o primeiro episódio; veja o [plano](docs/PLANO.md).
 
 ## Usar no Termux
 
@@ -54,6 +54,6 @@ Cada episódio tem uma subpasta com o mesmo nome, como `ep001-kodak`. Áudios, i
 ## Documentos
 
 - [Regras do projeto](AGENTS.md)
-- [Formato do roteiro, voz e legendas](docs/ROTEIRO.md)
+- [Roteiro, voz, legendas e montagem](docs/ROTEIRO.md)
 - [Plano de execução](docs/PLANO.md)
 - [Decisões técnicas e revisão com o ChatGPT](docs/DECISOES.md)

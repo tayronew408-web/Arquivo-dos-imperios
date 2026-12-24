@@ -51,3 +51,41 @@ Só os capítulos com texto ou voz alterados são gerados de novo. Para refazer 
 | `subtitles/<ep>/<ep>.srt` | Legendas sincronizadas |
 
 O código no nome muda quando o texto ou a voz muda, então versões antigas dos capítulos ficam guardadas.
+
+## Marcar as cenas
+
+A cena entra quando a voz chega ao ponto em que ela foi escrita:
+
+```markdown
+## A câmera na caixa
+
+<!-- imagem: fabrica-1890.jpg | aproximar -->
+No fim do século, a fábrica não parava. <!-- cartao: 1888 | A primeira câmera Kodak --> Tudo mudou com uma câmera simples.
+```
+
+- **Imagem:** o arquivo fica em `assets/<ep>/` e precisa estar em `licencas.csv`.
+- **Movimento:** `aproximar`, `afastar`, `esquerda`, `direita` ou `parado`. Sem indicar, o programa escolhe.
+- **Enquadramento:** `inteira` mostra a foto toda, com fundo desfocado; `preencher` ocupa a tela. Fotos verticais usam `inteira` por padrão.
+- **Cartão:** título e, depois de `|`, um texto curto.
+- Marcar cenas não muda a narração, então não é preciso gerar a voz de novo.
+- Capítulo sem cena no começo abre com um cartão com o nome dele.
+- Coloque a marcação entre palavras, nunca colada a elas.
+
+## Montar o vídeo
+
+Teste com o exemplo, depois do `narrar.py --teste`:
+
+```bash
+python3 ferramentas/montar.py --teste --altura 720
+```
+
+| Comando | O que faz |
+|---|---|
+| `montar.py <ep> --conferir` | Lista cenas e tempos, sem renderizar |
+| `montar.py <ep>` | Prévia dos primeiros 45 segundos |
+| `montar.py <ep> --aprovar` | Registra a aprovação do dono; só ele deve usar |
+| `montar.py <ep> --completo` | Vídeo inteiro, só depois da aprovação |
+
+Opções: `--altura 720`, `--sem-legendas` e `--trilha music/arquivo.mp3`. Músicas precisam de registro em `music/licencas.csv`, com as mesmas colunas das imagens.
+
+As cenas prontas ficam em `.partes/` e são reaproveitadas. Se faltar espaço, essa pasta pode ser apagada: ela é refeita quando necessário.
