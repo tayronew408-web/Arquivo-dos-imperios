@@ -8,9 +8,12 @@
 | 2026-12-24 | Legendas a partir dos tempos da narração | Evita rodar transcrição por IA no celular |
 | 2026-12-24 | O verificador cobra a presença das imagens no celular; no GitHub usa `--sem-midia` | As imagens não são enviadas ao GitHub, então lá elas sempre faltariam |
 | 2026-12-24 | O nome do áudio de cada capítulo leva um código do texto e da voz | Refaz só o que mudou, guarda versões antigas e permite trocar a ordem dos capítulos |
+| 2026-12-24 | Roteiro da Kodak aprovado pelo dono | Texto narrado do PR 5; as cenas foram marcadas depois, sem mudar a narração |
+| 2026-12-24 | Thumbnail da Kodak aprovada pelo dono: torre e "ELA VIU O FIM CHEGAR" | A aprovação vale para a capa, não para o vídeo nem para os merges |
 | 2026-12-24 | O vídeo é renderizado uma cena por vez, com reaproveitamento | Memória estável em celular; mudar uma cena não refaz o resto |
 | 2026-12-24 | As cenas são marcadas dentro do roteiro | A imagem entra na palavra certa sem digitar tempos |
 | 2026-12-24 | O vídeo completo exige aprovação registrada da prévia atual | Cumpre a regra de aprovação humana mesmo por engano |
+| 2026-12-24 | Prévia da Kodak aprovada pelo dono: voz, ritmo e legendas | Gerada no celular dele, em 720p, em 47 s. Falta a trilha; os merges têm autorização própria |
 
 ## Revisão com o ChatGPT
 

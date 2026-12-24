@@ -52,6 +52,18 @@ Só os capítulos com texto ou voz alterados são gerados de novo. Para refazer 
 
 O código no nome muda quando o texto ou a voz muda, então versões antigas dos capítulos ficam guardadas.
 
+## Imagens e thumbnail
+
+```bash
+python3 ferramentas/baixar_imagens.py ep001-kodak
+```
+
+```bash
+python3 ferramentas/capa.py ep001-kodak
+```
+
+O primeiro baixa as imagens registradas em `licencas.csv` e não toca nas que já existem. O segundo cria `thumbnails/ep001-kodak/capa.jpg` a partir de `capa.json`, na mesma pasta.
+
 ## Marcar as cenas
 
 A cena entra quando a voz chega ao ponto em que ela foi escrita:
