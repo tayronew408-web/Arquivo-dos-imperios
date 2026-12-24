@@ -1,24 +1,30 @@
-# Imagens candidatas: Kodak
+# Imagens: Kodak
 
-Encontradas no Wikimedia Commons em 24/12/2026. **Nada foi baixado.** Antes de usar, abrir a página de cada arquivo, conferir a licença e registrar em `assets/ep001-kodak/licencas.csv`.
+Registro completo em [licencas.csv](../../assets/ep001-kodak/licencas.csv). Para baixar no celular:
 
-| Trecho | Arquivo no Commons | Licença indicada |
-|---|---|---|
-| Eastman | George Eastman founder of Eastman Kodak Company.jpg (Nadar, 1890) | Domínio público |
-| Câmera de 1888 | George Eastman patent no 388,850.png (e -2, -3) | Domínio público |
-| Anúncios | Kodak Bullet camera advertisement, Munsey's Magazine, April 1895.jpg | Domínio público |
-| Anúncios | Folding Pocket Kodak Camera ad 1900.jpg | Domínio público |
-| Anúncios | The Kodak Girl advertisement, Saturday Evening Post 1914-07-04.jpg | Domínio público |
-| Fábrica | Eastman Kodak HQ 1900.jpg | Domínio público |
-| Fábrica | State St. Factory and Main Office, Eastman Kodak Co. (NYPL b12647398-77161).tiff | Domínio público |
-| Lua | First View of Earth from Moon - reprocessed wide.jpg (NASA) | Domínio público |
-| Era digital | Kodak EasyShare CX7430 Camera.jpg | CC0 |
-| Queda | Kodak Tower at Night.JPG | CC BY-SA 3.0, exige crédito |
-| Final | Rochester July 7-8, 2025 by Pedro Terres 02 - Kodak Tower.jpg | CC BY 4.0, exige crédito |
+```bash
+python3 ferramentas/baixar_imagens.py ep001-kodak
+```
+
+## Biblioteca do Congresso dos EUA: 7 imagens, baixadas e vistas
+
+Todas com a indicação "No known restrictions on publication" na página do item. Isso não é garantia absoluta: a biblioteca informa o que sabe, e a avaliação final é de quem publica.
+
+## Wikimedia Commons: 6 imagens, licença lida, arquivo ainda não visto
+
+Eastman por Nadar, patente de 1888, anúncios de 1900 e 1914, Terra vista da Lua e EasyShare. O site limitou o acesso do servidor onde o projeto foi preparado. Conferir cada uma depois de baixar.
+
+Os itens "domínio público (EUA)" podem ter regra diferente em outros países.
+
+## Descartadas
+
+| Imagem | Motivo |
+|---|---|
+| Eastman com Thomas Edison, 1928 | A biblioteca não avaliou os direitos |
+| Eastman no navio Aquitania, 1920 | Página sem informação de direitos |
+| Mural "Kodak Girl" em Rochester, 2018 | A foto é livre, mas o mural é obra de um artista atual |
+| Torre da Kodak, CC BY-SA e CC BY | Trocadas pela foto de Carol M. Highsmith, sem essas condições |
 
 ## Sem imagem livre encontrada
 
-- **Sasson e a câmera de 1975:** as fotos conhecidas são de agências. Usar ilustração própria e esquema animado.
-- **Sony Mavica, copiadoras e Sterling:** usar cartões e gráficos próprios.
-
-Preferir domínio público e CC0. As licenças CC BY-SA pedem crédito e podem impor condições ao material adaptado.
+Sasson e a câmera de 1975, Sony Mavica, copiadoras e Sterling: o roteiro usa cartões próprios.

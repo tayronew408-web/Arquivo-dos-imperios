@@ -12,14 +12,12 @@ Consulta em 24/12/2026. A tabela completa está em [fontes.csv](fontes.csv).
 | "A Kodak perdia 60 dólares por câmera digital" | Só em fonte secundária; usamos o dado de Cambridge (F29) |
 | "A Kodak acabou" | Continua ativa e cresceu em 2026 (F37) |
 
-## Ainda por confirmar antes da gravação final
+## Itens que estavam pendentes
 
-Estes itens foram vistos só em trechos de busca:
-
-- **F18:** câmera da Kodak na Lunar Orbiter 1.
-- **F19:** participação de 90% e 85% em 1976. O roteiro atribui o dado a Harvard.
-- **F34:** bens, dívidas e funcionários em 2012.
-- **F36:** aviso de 2025 sobre a continuidade da empresa.
+- **F18, câmera na Lunar Orbiter 1:** confirmado na página da NASA.
+- **F36, aviso de 2025:** confirmado na página da Kodak.
+- **F19, 90% e 85%:** números iguais em várias fontes secundárias. O estudo de Harvard é pago e não foi lido; o roteiro atribui o dado a ele.
+- **F34, bens, dívidas e funcionários em 2012:** ainda visto só em trechos de busca, coincidentes. Abrir uma das páginas antes da gravação final.
 
 ## Contradições registradas
 
