@@ -17,7 +17,7 @@ Consulta em 24/12/2026. A tabela completa está em [fontes.csv](fontes.csv).
 - **F18, câmera na Lunar Orbiter 1:** confirmado na página da NASA.
 - **F36, aviso de 2025:** confirmado na página da Kodak.
 - **F19, 90% e 85%:** números iguais em várias fontes secundárias. O estudo de Harvard é pago e não foi lido; o roteiro atribui o dado a ele.
-- **F34, bens, dívidas e funcionários em 2012:** ainda visto só em trechos de busca, coincidentes. Abrir uma das páginas antes da gravação final.
+- **F34, bens, dívidas e funcionários em 2012:** confirmado no Rochester Business Journal e na NBC. A NPR fala em cerca de 18 mil funcionários; o roteiro diz "cerca de dezessete mil".
 
 ## Contradições registradas
 
