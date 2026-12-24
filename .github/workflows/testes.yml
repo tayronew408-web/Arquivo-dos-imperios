@@ -11,5 +11,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: python3 ferramentas/verificar.py
+      - run: bash -n ferramentas/etapa1.sh
+      # imagens e áudios não ficam no GitHub, por isso --sem-midia
+      - run: python3 ferramentas/verificar.py --sem-midia
       - run: python3 -m unittest discover -s testes -v

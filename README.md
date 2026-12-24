@@ -30,6 +30,12 @@ Dentro da pasta do projeto, inspecione o celular:
 bash ferramentas/etapa1.sh
 ```
 
+Em celular mais simples, teste em 720p antes do teste pesado em 1080p:
+
+```bash
+bash ferramentas/etapa1.sh --com-720p
+```
+
 ## Pastas
 
 | Pasta | Conteúdo |

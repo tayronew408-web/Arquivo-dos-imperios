@@ -6,6 +6,7 @@
 | 2026-12-24 | Python, FFmpeg, Edge-TTS e Pillow | Gratuitos; os três primeiros já foram informados como instalados no Termux |
 | 2026-12-24 | Pastas por tipo, com uma subpasta por episódio | Atende à estrutura pedida e à regra de uma pasta de trabalho por episódio |
 | 2026-12-24 | Legendas a partir dos tempos da narração | Evita rodar transcrição por IA no celular |
+| 2026-12-24 | O verificador cobra a presença das imagens no celular; no GitHub usa `--sem-midia` | As imagens não são enviadas ao GitHub, então lá elas sempre faltariam |
 
 ## Revisão com o ChatGPT
 
