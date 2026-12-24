@@ -13,6 +13,9 @@
 *.webp
 *.tif
 *.tiff
+# Modelos de voz
+*.onnx
+*.onnx.json
 # Exceção: peças da marca, pequenas e próprias
 !assets/marca/**
 

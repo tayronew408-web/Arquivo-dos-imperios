@@ -14,6 +14,8 @@
 | 2026-12-24 | As cenas são marcadas dentro do roteiro | A imagem entra na palavra certa sem digitar tempos |
 | 2026-12-24 | O vídeo completo exige aprovação registrada da prévia atual | Cumpre a regra de aprovação humana mesmo por engano |
 | 2026-12-24 | Prévia da Kodak aprovada pelo dono: voz, ritmo e legendas | Gerada no celular dele, em 720p, em 47 s. Falta a trilha; os merges têm autorização própria |
+| 2026-12-24 | Voz Jeff, do Piper, no lugar de Antonio, do Edge-TTS | Escolha do dono. A ficha da voz informa dados CC0; os termos do Edge-TTS para canal monetizado não são claros |
+| 2026-12-24 | Trilha da Kodak: Long Note Four, de Kevin MacLeod | Escolha do dono. CC BY 4.0: o crédito na descrição é obrigatório |
 
 ## Revisão com o ChatGPT
 
