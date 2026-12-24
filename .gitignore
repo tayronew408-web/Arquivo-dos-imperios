@@ -1,0 +1,27 @@
+# Mídia fica no celular: o GitHub recusa arquivos acima de 100 MB
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.mp3
+*.wav
+*.m4a
+*.ogg
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.tif
+*.tiff
+# Exceção: peças da marca, pequenas e próprias
+!assets/marca/**
+
+# Gerados a cada execução
+logs/*
+!logs/.gitkeep
+reports/etapa1-*.md
+__pycache__/
+
+# Segredos nunca entram no repositório
+.env
+*.key

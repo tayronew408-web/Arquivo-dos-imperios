@@ -1,0 +1,10 @@
+{
+  "video": {"largura": 1920, "altura": 1080, "fps": 30},
+  "thumbnail": {"largura": 1280, "altura": 720},
+  "duracao_min": [10, 15],
+  "roteiro_palavras": [1500, 2200],
+  "voz": {"motor": "edge-tts", "nome": "pt-BR-AntonioNeural", "rate": "-8%", "pitch": "-6Hz"},
+  "apis_pagas": false,
+  "exige_aprovacao_antes_do_render_final": true,
+  "publicacao_automatica": false
+}
