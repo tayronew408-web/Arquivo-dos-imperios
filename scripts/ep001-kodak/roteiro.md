@@ -81,7 +81,7 @@ Eastman ficou imensamente rico e doou grande parte da fortuna a universidades, e
 Em 1935, o Kodachrome levou a cor aos amadores. Em 1962, as vendas da empresa nos Estados Unidos passaram de um bilhão de dólares. <!-- imagem: loja-de-revelacao-1960.jpg | direita --> Em 1966, eram mais de cem mil funcionários no mundo.
 
 <!-- fontes: F18 -->
-<!-- imagem: terra-lunar-orbiter-1966.jpg | aproximar -->
+<!-- cartao: Agosto de 1966 | A primeira imagem da Terra vista das proximidades da Lua -->
 Naquele mesmo ano, uma câmera de filme construída pela Kodak viajou até a Lua a bordo de uma sonda da Nasa. O filme foi revelado no espaço. Dali veio a primeira imagem da Terra vista das proximidades da Lua.
 
 <!-- fontes: F19 -->
@@ -152,7 +152,7 @@ A terceira saída era justamente a fotografia digital.
 Aqui a lenda desmorona. Em 1986, os laboratórios da Kodak criaram o primeiro sensor de mais de um milhão de pontos. <!-- imagem: loja-de-cameras-1979.jpg | aproximar | inteira --> Em 1994, a empresa fabricou uma das primeiras câmeras digitais populares, vendida com a marca da Apple.
 
 <!-- fontes: F28 -->
-<!-- imagem: easyshare-cx7430.jpg | aproximar -->
+<!-- cartao: Líder em 2005 | Quase uma em cada quatro câmeras digitais vendidas nos Estados Unidos -->
 E em 2005, a marca que supostamente ignorou o digital era a que mais vendia câmeras digitais nos Estados Unidos. Quase uma em cada quatro.
 
 <!-- imagem: torre-kodak-2018.jpg | aproximar -->
@@ -163,7 +163,7 @@ Então, por que caiu?
 Porque liderar não era o mesmo que lucrar. A fotografia digital da Kodak só deixou de dar prejuízo em 2003. Um analista calculou que a aposta em eletrônica custava à empresa de duzentos a quatrocentos milhões de dólares por ano.
 
 <!-- fontes: F20, F30 -->
-<!-- imagem: easyshare-cx7430.jpg | afastar -->
+<!-- imagem: loja-de-cameras-1979.jpg | afastar | inteira -->
 O filme exigia segredos químicos que quase ninguém dominava. Já a câmera digital podia ser montada com peças compradas de fornecedores. A muralha tinha sumido. Muitos concorrentes entraram, e os preços despencaram.
 
 <!-- imagem: criancas-e-kodak-1890.jpg | afastar -->
@@ -201,7 +201,7 @@ Na madrugada de dezenove de janeiro de 2012, a empresa pediu proteção contra o
 
 <!-- fontes: F35 -->
 <!-- cartao: Cerca de 525 milhões de dólares | A venda das patentes de imagem digital -->
-Para sobreviver, vendeu patentes de imagem digital por cerca de quinhentos e vinte e cinco milhões de dólares. Entre os compradores, estavam Apple, Google, Facebook e Samsung. <!-- imagem: easyshare-cx7430.jpg | aproximar --> O futuro que a Kodak ajudou a inventar foi repartido entre os herdeiros.
+Para sobreviver, vendeu patentes de imagem digital por cerca de quinhentos e vinte e cinco milhões de dólares. Entre os compradores, estavam Apple, Google, Facebook e Samsung. <!-- imagem: fabrica-state-street-1900.jpg | afastar --> O futuro que a Kodak ajudou a inventar foi repartido entre os herdeiros.
 
 ## O que sobrou no arquivo
 
