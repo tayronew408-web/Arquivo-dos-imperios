@@ -1,0 +1,17 @@
+name: testes
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash -n ferramentas/etapa1.sh
+      # imagens e áudios não ficam no GitHub, por isso --sem-midia
+      - run: python3 ferramentas/verificar.py --sem-midia
+      - run: python3 -m unittest discover -s testes -v
