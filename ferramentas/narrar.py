@@ -36,15 +36,18 @@ class Erro(Exception):
 
 # ---------- roteiro ----------
 
-def ler_roteiro(caminho):
-    """Devolve [(título, texto)]. '## ' abre capítulo; '>' e <!-- --> são notas não narradas."""
+def ler_roteiro(caminho, marcar=None):
+    """Devolve [(título, texto)]. '## ' abre capítulo; '>' e <!-- --> são notas não narradas.
+
+    marcar: função que recebe o conteúdo de cada comentário e devolve o que fica no
+    lugar dele. A montagem usa isso para saber em que ponto do texto entra cada cena."""
     try:
         bruto = Path(caminho).read_text(encoding="utf-8-sig")
     except FileNotFoundError:
         raise Erro(f"roteiro não encontrado: {caminho}\nVeja o formato em docs/ROTEIRO.md") from None
     except UnicodeDecodeError:
         raise Erro(f"o roteiro precisa estar em UTF-8: {caminho}") from None
-    bruto = re.sub(r"<!--.*?-->", "", bruto, flags=re.S)
+    bruto = re.sub(r"<!--(.*?)-->", lambda m: marcar(m[1].strip()) if marcar else "", bruto, flags=re.S)
     capitulos = []
     for n, linha in enumerate(bruto.splitlines(), 1):
         linha = linha.strip()

@@ -14,4 +14,5 @@ jobs:
       - run: bash -n ferramentas/etapa1.sh
       # imagens e áudios não ficam no GitHub, por isso --sem-midia
       - run: python3 ferramentas/verificar.py --sem-midia
+      - run: sudo apt-get update -q && sudo apt-get install -yq ffmpeg fonts-dejavu-core
       - run: python3 -m unittest discover -s testes -v

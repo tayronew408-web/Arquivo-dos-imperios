@@ -27,3 +27,6 @@ __pycache__/
 # Segredos nunca entram no repositório
 .env
 *.key
+
+# Cenas já renderizadas, reaproveitadas na montagem
+.partes/
