@@ -117,6 +117,10 @@ class Comando(unittest.TestCase):
         self.addCleanup(t.cleanup)
         self.raiz = Path(t.name)
         shutil.copytree(RAIZ / "config", self.raiz / "config")
+        p = self.raiz / "config/producao.json"  # estes testes simulam o Edge-TTS
+        d = json.loads(p.read_text(encoding="utf-8"))
+        d["voz"] = {"motor": "edge-tts", "nome": "v", "rate": "-8%", "pitch": "-6Hz"}
+        p.write_text(json.dumps(d), encoding="utf-8")
         (self.raiz / "docs").mkdir()
         shutil.copy(RAIZ / "docs/roteiro-exemplo.md", self.raiz / "docs")
         self.roteiro = self.raiz / "scripts" / EP / "roteiro.md"
@@ -192,6 +196,33 @@ class Comando(unittest.TestCase):
             self.rodar("../fora")
         with self.assertRaisesRegex(n.Erro, "roteiro não encontrado"):
             self.rodar("ep002-outro")
+
+
+class Piper(unittest.TestCase):
+    VOZ = {"motor": "piper", "nome": "v", "modelo": "x.onnx", "ritmo": 1.1, "pausa_frase": 0.45}
+
+    def test_tempo_de_cada_palavra(self):
+        fonemas = [("^", 0.2), ("a", 0.1), ("b", 0.1), (" ", 0.05), ("c", 0.3), (".", 0.2)]
+        self.assertEqual(n.tempos_das_palavras("Um, dois.", fonemas, 1.0),
+                         [[1.2, 1.4, "Um"], [1.45, 1.75, "dois"]])
+
+    def test_palavras_unidas_pela_voz_dividem_o_tempo(self):
+        t = n.tempos_das_palavras("de um rolo", [("a", 1.0), (" ", 0), ("b", 1.0)], 0)
+        self.assertEqual([p for _, _, p in t], ["de", "um", "rolo"])
+        self.assertEqual((t[0][0], t[-1][1]), (0, 2.0))
+        self.assertTrue(all(a[1] <= b[0] for a, b in zip(t, t[1:])))
+
+    def test_frase_so_com_pontuacao(self):
+        self.assertEqual(n.tempos_das_palavras("...", [(".", 0.2)], 0), [])
+
+    def test_mudar_o_ritmo_muda_o_nome_do_audio(self):
+        self.assertNotEqual(n.nome_do_capitulo("T", "x", self.VOZ),
+                            n.nome_do_capitulo("T", "x", {**self.VOZ, "ritmo": 1.0}))
+
+    def test_sem_piper_explica_o_que_fazer(self):
+        with mock.patch.dict(sys.modules, {"piper_tts": None}), self.assertRaises(n.Erro) as c:
+            n.gerar_capitulo(Path("."), "x", "Texto.", self.VOZ)
+        self.assertIn("Nada foi instalado", str(c.exception))
 
 
 if __name__ == "__main__":

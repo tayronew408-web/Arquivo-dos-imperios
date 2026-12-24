@@ -6,7 +6,9 @@
   python3 ferramentas/narrar.py ep001-kodak --refazer 2  gera de novo o capítulo 2
   python3 ferramentas/narrar.py --teste                  usa o roteiro de exemplo
 
-Precisa de edge-tts, FFmpeg e internet. O formato do roteiro está em docs/ROTEIRO.md.
+A voz fica em config/producao.json. Com o motor "piper" (atual), a voz roda sem internet,
+mas o Piper precisa estar instalado; sem ele, use capítulos já gerados em narration/<ep>/.
+O motor "edge-tts" continua disponível. O formato do roteiro está em docs/ROTEIRO.md.
 """
 import argparse
 import asyncio
@@ -17,6 +19,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import unicodedata
 import wave
 from pathlib import Path
@@ -76,13 +79,79 @@ def nome_do_capitulo(titulo, texto, voz):
     """Mesmo texto e mesma voz dão o mesmo nome; mudou algo, muda o nome.
 
     Assim, versões antigas nunca são sobrescritas e trocar a ordem não refaz nada."""
-    base = json.dumps([texto, voz["nome"], voz["rate"], voz["pitch"]], ensure_ascii=False)
+    if voz["motor"] == "piper":
+        marca = [texto, "piper", voz["nome"], voz["ritmo"], voz["pausa_frase"]]
+    else:
+        marca = [texto, voz["nome"], voz["rate"], voz["pitch"]]
+    base = json.dumps(marca, ensure_ascii=False)
     limpo = unicodedata.normalize("NFKD", titulo).encode("ascii", "ignore").decode().lower()
     slug = re.sub(r"[^a-z0-9]+", "-", limpo).strip("-")[:40].strip("-") or "capitulo"
     return f"{slug}-{hashlib.sha256(base.encode()).hexdigest()[:10]}"
 
 
 # ---------- voz ----------
+
+def tempos_das_palavras(frase, fonemas, inicio):
+    """Converte a duração de cada fonema em [[início, fim, palavra]].
+
+    fonemas: [(símbolo, segundos)]. O Piper separa as palavras com espaço, mas às vezes
+    une ou divide alguma ("1975"); nesse caso o tempo é repartido pelo tamanho das palavras."""
+    palavras = [p for p in (re.sub(r"^\W+|\W+$", "", x) for x in frase.split()) if p]
+    grupos, agora, aberto = [], inicio, None
+    for simbolo, dura in fonemas:
+        if re.search(r"\w", simbolo):
+            aberto = agora if aberto is None else aberto
+            fim = agora + dura
+        elif simbolo.isspace() and aberto is not None:
+            grupos.append((aberto, fim))
+            aberto = None
+        agora += dura
+    if aberto is not None:
+        grupos.append((aberto, fim))
+    if not palavras or not grupos:
+        return []
+    if len(grupos) != len(palavras):
+        a, passo = grupos[0][0], (grupos[-1][1] - grupos[0][0]) / sum(map(len, palavras))
+        grupos = []
+        for p in palavras:
+            grupos.append((a, a + passo * len(p)))
+            a += passo * len(p)
+    return [[round(i, 3), round(f, 3), p] for (i, f), p in zip(grupos, palavras)]
+
+
+def _falar_piper(texto, voz):
+    try:
+        from piper_tts import PiperVoice, SynthesisConfig
+    except ImportError:
+        raise Erro("este capítulo ainda não tem áudio com a voz atual, e o Piper não está instalado.\n"
+                   "Nada foi instalado. Copie os capítulos prontos para a pasta de narração "
+                   "ou veja docs/ROTEIRO.md") from None
+    modelo = RAIZ / voz["modelo"]
+    if not modelo.is_file():
+        raise Erro(f"falta o modelo da voz: {voz['modelo']}. Veja docs/ROTEIRO.md")
+    piper = PiperVoice.load(str(modelo))
+    ajuste = SynthesisConfig(length_scale=voz["ritmo"])
+    pcm, palavras, taxa = bytearray(), [], None
+    for frase in re.split(r"(?<=[.!?…])\s+", texto):
+        fonemas, onde = [], len(pcm)
+        for parte in piper.synthesize(frase, ajuste, include_alignments=True):
+            if not parte.phoneme_alignments:
+                raise Erro("o modelo da voz não informa os tempos dos fonemas. Veja docs/ROTEIRO.md")
+            taxa = parte.sample_rate
+            fonemas += [(a.phoneme, int(a.num_samples) / taxa) for a in parte.phoneme_alignments]
+            fonemas.append((" ", 0))
+            pcm += parte.audio_int16_bytes
+        if taxa:
+            palavras += tempos_das_palavras(frase, fonemas, onde / 2 / taxa)
+            pcm += b"\0\0" * round(voz["pausa_frase"] * taxa)
+    with tempfile.TemporaryDirectory() as pasta:  # arquivo comum: o MP3 guarda o ajuste de início
+        mp3 = Path(pasta) / "voz.mp3"
+        r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-f", "s16le", "-ar", str(taxa), "-ac",
+                            "1", "-i", "-", "-b:a", "96k", str(mp3)], input=bytes(pcm), capture_output=True)
+        if r.returncode:
+            raise Erro("o FFmpeg não gravou a voz: " + r.stderr.decode(errors="replace")[-300:])
+        return mp3.read_bytes(), palavras
+
 
 async def _falar(texto, voz):
     try:
@@ -113,16 +182,19 @@ def gravar(caminho, dados):
 
 def gerar_capitulo(pasta, nome, texto, voz):
     try:
-        audio, palavras = asyncio.run(_falar(texto, voz))
+        if voz["motor"] == "piper":
+            audio, palavras = _falar_piper(texto, voz)
+        else:
+            audio, palavras = asyncio.run(_falar(texto, voz))
     except Erro:
         raise
     except Exception as e:  # a biblioteca lança tipos variados de erro de rede
-        raise Erro(f"o Edge-TTS falhou: {type(e).__name__}: {e}\n"
-                   "Confira a internet e rode de novo: os capítulos prontos são mantidos.") from e
+        raise Erro(f"a voz ({voz['motor']}) falhou: {type(e).__name__}: {e}\n"
+                   "Se for o edge-tts, confira a internet e rode de novo: os capítulos prontos são mantidos.") from e
     if not audio:
-        raise Erro("o Edge-TTS não devolveu áudio")
+        raise Erro("a voz não devolveu áudio")
     if not palavras:
-        raise Erro("o Edge-TTS não devolveu os tempos das palavras, necessários para as legendas")
+        raise Erro("a voz não devolveu os tempos das palavras, necessários para as legendas")
     gravar(pasta / f"{nome}.mp3", audio)
     # o .json vai por último: a presença dele indica capítulo completo
     gravar(pasta / f"{nome}.json", (json.dumps(palavras, ensure_ascii=False) + "\n").encode())

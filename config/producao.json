@@ -3,7 +3,7 @@
   "thumbnail": {"largura": 1280, "altura": 720},
   "duracao_min": [10, 15],
   "roteiro_palavras": [1500, 2200],
-  "voz": {"motor": "edge-tts", "nome": "pt-BR-AntonioNeural", "rate": "-8%", "pitch": "-6Hz"},
+  "voz": {"motor": "piper", "nome": "pt_BR-jeff-medium", "modelo": "narration/vozes/pt_BR-jeff-medium.onnx", "ritmo": 1.1, "pausa_frase": 0.45},
   "apis_pagas": false,
   "exige_aprovacao_antes_do_render_final": true,
   "publicacao_automatica": false

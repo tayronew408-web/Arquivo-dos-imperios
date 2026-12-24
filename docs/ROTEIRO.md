@@ -101,3 +101,26 @@ python3 ferramentas/montar.py --teste --altura 720
 Opções: `--altura 720`, `--sem-legendas` e `--trilha music/arquivo.mp3`. Músicas precisam de registro em `music/licencas.csv`, com as mesmas colunas das imagens.
 
 As cenas prontas ficam em `.partes/` e são reaproveitadas. Se faltar espaço, essa pasta pode ser apagada: ela é refeita quando necessário.
+
+## Voz
+
+A voz atual é **Jeff**, do Piper: gratuita e sem internet. O celular não precisa do Piper se os capítulos prontos estiverem em `narration/<ep>/`; o `narrar.py` só os junta.
+
+Para gerar capítulos novos em um ambiente com o Piper (`pip install piper-tts onnx`):
+
+1. Baixe `pt_BR-jeff-medium.onnx` e `pt_BR-jeff-medium.onnx.json` de [rhasspy/piper-voices](https://huggingface.co/rhasspy/piper-voices/tree/main/pt/pt_BR/jeff/medium) para `narration/vozes/`.
+2. Prepare o modelo para informar os tempos das palavras:
+
+```bash
+python3 -m piper_tts.patch_voice_with_alignment narration/vozes/pt_BR-jeff-medium.onnx
+```
+
+A instalação do Piper no Termux ainda não foi testada.
+
+## Trilha
+
+```bash
+python3 ferramentas/montar.py ep001-kodak --trilha music/long-note-four.mp3
+```
+
+Use a mesma trilha na prévia e no vídeo completo. O crédito exigido está em `scripts/ep001-kodak/creditos.md`.
