@@ -117,9 +117,10 @@ def verificar_fontes(raiz, ep, erros):
         erros.append(f"{nome}: o episódio já tem roteiro, mas nenhuma fonte cadastrada")
 
 
-def verificar_licencas(raiz, ep, erros, midia):
-    nome = f"assets/{ep}/licencas.csv"
-    pasta = raiz / "assets" / ep
+def verificar_licencas(raiz, onde_fica, erros, midia=True):
+    """onde_fica: pasta com o material e o licencas.csv, como assets/ep001-kodak ou music."""
+    nome = f"{onde_fica}/licencas.csv"
+    pasta = raiz / onde_fica
     vistos = {}
     for n, linha in ler_csv(raiz / nome, nome, LICENCAS, erros):
         onde = f"{nome} linha {n}"
@@ -131,7 +132,7 @@ def verificar_licencas(raiz, ep, erros, midia):
             continue
         arquivo = posixpath.normpath(linha["arquivo"])
         if arquivo.startswith(("/", "../")) or arquivo in (".", ".."):
-            erros.append(f"{onde}: arquivo deve ficar dentro de assets/{ep}/: {linha['arquivo']}")
+            erros.append(f"{onde}: arquivo deve ficar dentro de {onde_fica}/: {linha['arquivo']}")
             continue
         if arquivo in vistos:
             erros.append(f"{onde}: arquivo repetido: {arquivo} (já registrado na linha {vistos[arquivo]})")
@@ -143,7 +144,7 @@ def verificar_licencas(raiz, ep, erros, midia):
         rel = arq.relative_to(pasta).as_posix()
         if arq.is_file() and not arq.name.startswith(".") and rel != "licencas.csv" \
                 and rel not in vistos:
-            erros.append(f"assets/{ep}: material sem licença registrada: {rel}")
+            erros.append(f"{onde_fica}: material sem licença registrada: {rel}")
 
 
 def verificar_config(raiz, erros):
@@ -171,6 +172,10 @@ def verificar(raiz, midia=True):
             erros.append(f"pasta ausente: {p}/")
     verificar_config(raiz, erros)
 
+    # a trilha é opcional, mas toda música precisa de licença registrada
+    if any(not a.name.startswith(".") for a in (raiz / "music").glob("*")):
+        verificar_licencas(raiz, "music", erros, midia)
+
     episodios = sorted({d.name for p in POR_EPISODIO for d in (raiz / p).glob("ep*") if d.is_dir()})
     if not episodios:
         erros.append("nenhum episódio encontrado: crie ao menos um, como ep001-kodak, em "
@@ -182,7 +187,7 @@ def verificar(raiz, midia=True):
             if (raiz / p).is_dir() and not (raiz / p / ep).is_dir():
                 erros.append(f"pasta ausente: {p}/{ep}/")
         verificar_fontes(raiz, ep, erros)
-        verificar_licencas(raiz, ep, erros, midia)
+        verificar_licencas(raiz, f"assets/{ep}", erros, midia)
     return erros
 
 
