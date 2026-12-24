@@ -71,14 +71,14 @@ A Kodak tinha entendido onde estava o dinheiro. A câmera era a porta de entrada
 Guarde esse detalhe. Ele construiu o império. E também o condenou.
 
 <!-- fontes: F16 -->
-<!-- imagem: kodak-park-1900.jpg | esquerda -->
-Eastman ficou imensamente rico e doou grande parte da fortuna a universidades, escolas de música e clínicas. Morreu em 1932, aos setenta e sete anos. A máquina que ele deixou parecia impossível de parar.
+<!-- imagem: casa-de-eastman-2018.jpg | aproximar -->
+Eastman ficou imensamente rico e doou grande parte da fortuna a universidades, escolas de música e clínicas. <!-- imagem: eastman-nadar-1890.jpg | aproximar | inteira --> Morreu em 1932, aos setenta e sete anos. A máquina que ele deixou parecia impossível de parar.
 
 ## O império amarelo
 
 <!-- fontes: F17 -->
 <!-- imagem: fabrica-state-street-1900.jpg | aproximar -->
-Em 1935, o Kodachrome levou a cor aos amadores. Em 1962, as vendas da empresa nos Estados Unidos passaram de um bilhão de dólares. Em 1966, eram mais de cem mil funcionários no mundo.
+Em 1935, o Kodachrome levou a cor aos amadores. Em 1962, as vendas da empresa nos Estados Unidos passaram de um bilhão de dólares. <!-- imagem: loja-de-revelacao-1960.jpg | direita --> Em 1966, eram mais de cem mil funcionários no mundo.
 
 <!-- fontes: F18 -->
 <!-- imagem: terra-lunar-orbiter-1966.jpg | aproximar -->
@@ -92,7 +92,7 @@ Em meados dos anos setenta, segundo um estudo muito citado de Harvard, a Kodak r
 <!-- cartao: Até 24 camadas químicas | Aplicadas em alta velocidade, no escuro -->
 E fazer filme colorido era extraordinariamente difícil. Até vinte e quatro camadas químicas, aplicadas com precisão sobre uma base plástica em alta velocidade. E tudo no escuro. Pouquíssimas empresas no planeta conseguiam competir.
 
-<!-- imagem: chamine-kodak-1905.jpg | afastar | preencher -->
+<!-- imagem: loja-de-revelacao-1960.jpg | aproximar -->
 Essa dificuldade era a muralha do império. Enquanto a fotografia dependesse de química, a Kodak estava protegida.
 
 Então, um engenheiro recém-contratado recebeu uma pergunta simples.
@@ -104,7 +104,7 @@ Então, um engenheiro recém-contratado recebeu uma pergunta simples.
 Steven Sasson tinha acabado de chegar à empresa. O chefe quis saber: seria possível construir uma câmera com um sensor eletrônico?
 
 <!-- cartao: Uma lente, um sensor, 16 pilhas | E um gravador de fita cassete -->
-Ele juntou a lente de uma filmadora, um sensor de cem por cem pontos, dezesseis pilhas e um gravador de fita cassete. O resultado pesava mais de três quilos e meio e produzia uma imagem de dez mil pontos. Uma foto de celular, hoje, tem milhões.
+Ele juntou a lente de uma filmadora, um sensor de cem por cem pontos, dezesseis pilhas e um gravador de fita cassete. <!-- imagem: fabrica-state-street-1900.jpg | direita --> O resultado pesava mais de três quilos e meio e produzia uma imagem de dez mil pontos. Uma foto de celular, hoje, tem milhões.
 
 <!-- fontes: F03, F21 -->
 <!-- imagem: torre-kodak-2018.jpg | afastar -->
@@ -119,7 +119,7 @@ Hoje parece cegueira. Mas, em 1975, eram objeções razoáveis. A Kodak registro
 
 <!-- fontes: F22 -->
 <!-- cartao: Tóquio, agosto de 1981 | A Sony apresenta uma câmera sem filme -->
-Em agosto de 1981, o aviso veio de fora. Em Tóquio, a Sony apresentou uma câmera eletrônica sem filme. A partir dali, a cúpula da Kodak teve de levar a sério um futuro sem o seu principal produto.
+Em agosto de 1981, o aviso veio de fora. Em Tóquio, a Sony apresentou uma câmera eletrônica sem filme. <!-- imagem: torre-kodak-2018.jpg | esquerda --> A partir dali, a cúpula da Kodak teve de levar a sério um futuro sem o seu principal produto.
 
 ## Bilhões em busca de uma saída
 
@@ -127,19 +127,20 @@ Em agosto de 1981, o aviso veio de fora. Em Tóquio, a Sony apresentou uma câme
 <!-- cartao: Três saídas | Copiadoras, remédios e fotografia digital -->
 E a Kodak reagiu. Procurou saídas em três direções.
 
+<!-- imagem: kodak-park-1900.jpg | direita -->
 A primeira, as copiadoras. Os aparelhos eram excelentes. Mas a Xerox contra-atacou, e depois de décadas de investimento o negócio mal se pagava.
 
 <!-- fontes: F24 -->
-<!-- cartao: 5,1 bilhões de dólares | O preço do laboratório Sterling, em 1988 -->
-A segunda, os remédios. Em 1988, a Kodak pagou cinco bilhões e cem milhões de dólares pelo laboratório Sterling. A dívida pesou, os resultados não vieram, e seis anos depois o negócio foi desfeito.
+<!-- imagem: farmacia-washington-1909.jpg | aproximar -->
+A segunda, os remédios. <!-- cartao: 5,1 bilhões de dólares | O preço do laboratório Sterling, em 1988 --> Em 1988, a Kodak pagou cinco bilhões e cem milhões de dólares pelo laboratório Sterling. A dívida pesou, os resultados não vieram, e seis anos depois o negócio foi desfeito.
 
 <!-- fontes: F25 -->
 <!-- cartao: Polaroid contra Kodak | A disputa das fotos instantâneas -->
 No meio do caminho, uma derrota nos tribunais. A Kodak tinha entrado no mercado de fotos instantâneas, e a Polaroid a acusou de violar patentes. Venceu. <!-- cartao: 925 milhões de dólares | Pagos à Polaroid em 1991 --> A Kodak teve de abandonar o negócio e, em 1991, pagou novecentos e vinte e cinco milhões de dólares.
 
 <!-- fontes: F26 -->
-<!-- cartao: 145.300 funcionários | O auge da Kodak, em 1988 -->
-Ainda assim, por fora, o império nunca pareceu tão grande. Em 1988, a Kodak chegou ao auge de cento e quarenta e cinco mil e trezentos funcionários.
+<!-- imagem: bolsa-nova-york-1980.jpg | aproximar | inteira -->
+Ainda assim, por fora, o império nunca pareceu tão grande. <!-- cartao: 145.300 funcionários | O auge da Kodak, em 1988 --> Em 1988, a Kodak chegou ao auge de cento e quarenta e cinco mil e trezentos funcionários.
 
 <!-- imagem: torre-kodak-2018.jpg | aproximar -->
 A terceira saída era justamente a fotografia digital.
@@ -148,12 +149,13 @@ A terceira saída era justamente a fotografia digital.
 
 <!-- fontes: F27 -->
 <!-- cartao: Mais de um milhão de pontos | O sensor criado pela Kodak em 1986 -->
-Aqui a lenda desmorona. Em 1986, os laboratórios da Kodak criaram o primeiro sensor de mais de um milhão de pontos. Em 1994, a empresa fabricou uma das primeiras câmeras digitais populares, vendida com a marca da Apple.
+Aqui a lenda desmorona. Em 1986, os laboratórios da Kodak criaram o primeiro sensor de mais de um milhão de pontos. <!-- imagem: loja-de-cameras-1979.jpg | aproximar | inteira --> Em 1994, a empresa fabricou uma das primeiras câmeras digitais populares, vendida com a marca da Apple.
 
 <!-- fontes: F28 -->
 <!-- imagem: easyshare-cx7430.jpg | aproximar -->
 E em 2005, a marca que supostamente ignorou o digital era a que mais vendia câmeras digitais nos Estados Unidos. Quase uma em cada quatro.
 
+<!-- imagem: torre-kodak-2018.jpg | aproximar -->
 Então, por que caiu?
 
 <!-- fontes: F29 -->
@@ -175,7 +177,7 @@ Willy Shih, que presidiu a área digital da Kodak, descreveu a armadilha. Encolh
 <!-- cartao: Kodak e Fuji | A mesma química, dois caminhos -->
 E a rival japonesa, a Fuji? Ela levou seu conhecimento de química para outros materiais, e deu certo. Shih reconhece que esse caminho existia. Mas ele exigia que a Kodak desse as costas ao negócio mais amado da sua história.
 
-<!-- imagem: chamine-kodak-1905.jpg | aproximar | preencher -->
+<!-- imagem: loja-de-revelacao-1960.jpg | esquerda -->
 Não havia saída sem dor.
 
 <!-- fontes: F32 -->
@@ -184,21 +186,22 @@ A Kodak ainda tentou uma última: impressoras domésticas, para lucrar com a tin
 <!-- cartao: 2007 | O ano do iPhone -->
 No mesmo ano, a Apple lançou o iPhone.
 
+<!-- imagem: loja-de-fotos-evanston-2016.jpg | aproximar -->
 O celular tornou a câmera separada desnecessária. E tornou desnecessário imprimir a foto. Com um só golpe, atingiu a saída nova e a antiga.
 
 ## O dia dezenove de janeiro
 
 <!-- fontes: F33 -->
 <!-- cartao: Kodachrome, 1935 a 2009 | 74 anos em produção -->
-Em 2009, a Kodak encerrou o Kodachrome, depois de setenta e quatro anos. Em 2011, a ação valia menos de um dólar.
+Em 2009, a Kodak encerrou o Kodachrome, depois de setenta e quatro anos. <!-- imagem: bolsa-nova-york-1980.jpg | afastar | inteira --> Em 2011, a ação valia menos de um dólar.
 
 <!-- fontes: F05, F34 -->
 <!-- imagem: torre-kodak-2018.jpg | aproximar -->
-Na madrugada de dezenove de janeiro de 2012, a empresa pediu proteção contra os credores. <!-- cartao: Bens: 5,1 bilhões. Dívidas: 6,75 bilhões | Em dólares, janeiro de 2012 --> Declarou cinco bilhões e cem milhões de dólares em bens. E seis bilhões, setecentos e cinquenta milhões em dívidas. Dos cento e quarenta e cinco mil funcionários do auge, restavam cerca de dezessete mil.
+Na madrugada de dezenove de janeiro de 2012, a empresa pediu proteção contra os credores. <!-- cartao: Bens: 5,1 bilhões. Dívidas: 6,75 bilhões | Em dólares, janeiro de 2012 --> Declarou cinco bilhões e cem milhões de dólares em bens. E seis bilhões, setecentos e cinquenta milhões em dívidas. <!-- imagem: loja-de-fotos-evanston-2016.jpg | afastar --> Dos cento e quarenta e cinco mil funcionários do auge, restavam cerca de dezessete mil.
 
 <!-- fontes: F35 -->
 <!-- cartao: Cerca de 525 milhões de dólares | A venda das patentes de imagem digital -->
-Para sobreviver, vendeu patentes de imagem digital por cerca de quinhentos e vinte e cinco milhões de dólares. Entre os compradores, estavam Apple, Google, Facebook e Samsung. O futuro que a Kodak ajudou a inventar foi repartido entre os herdeiros.
+Para sobreviver, vendeu patentes de imagem digital por cerca de quinhentos e vinte e cinco milhões de dólares. Entre os compradores, estavam Apple, Google, Facebook e Samsung. <!-- imagem: easyshare-cx7430.jpg | aproximar --> O futuro que a Kodak ajudou a inventar foi repartido entre os herdeiros.
 
 ## O que sobrou no arquivo
 
@@ -207,7 +210,7 @@ Para sobreviver, vendeu patentes de imagem digital por cerca de quinhentos e vin
 Mas o arquivo ainda guarda uma última página. A Kodak não morreu. Saiu da recuperação judicial em 2013, muito menor. Em 2025, voltou a alertar que sua sobrevivência estava em dúvida.
 
 <!-- cartao: 2026 | As vendas voltam a crescer -->
-E então, em 2026, as vendas cresceram. O setor que mais avançou foi o de materiais avançados e químicos. É justamente onde fica o filme fotográfico.
+E então, em 2026, as vendas cresceram. O setor que mais avançou foi o de materiais avançados e químicos. <!-- imagem: kodak-park-1900.jpg | aproximar --> É justamente onde fica o filme fotográfico.
 
 <!-- fontes: F06, F38 -->
 <!-- imagem: fabrica-state-street-1900.jpg | esquerda -->

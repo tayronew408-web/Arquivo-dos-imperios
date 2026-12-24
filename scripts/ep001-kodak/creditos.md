@@ -9,7 +9,7 @@ Licensed under Creative Commons: By Attribution 4.0
 https://creativecommons.org/licenses/by/4.0/
 
 IMAGENS
-Library of Congress: Carol M. Highsmith, Detroit Publishing Co. e Frances Benjamin Johnston Collection
+Library of Congress: Carol M. Highsmith; Detroit Publishing Co.; Frances Benjamin Johnston Collection; Warren K. Leffler, U.S. News & World Report Collection; John Margolies Roadside America Photograph Archive
 Wikimedia Commons: Paul Nadar, NASA / LOIRP, Funginator (CC0) e materiais em domínio público
 
 Narração feita com voz sintética.

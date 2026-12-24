@@ -17,6 +17,7 @@
 | 2026-12-24 | Voz Jeff, do Piper, no lugar de Antonio, do Edge-TTS | Escolha do dono. A ficha da voz informa dados CC0; os termos do Edge-TTS para canal monetizado não são claros |
 | 2026-12-24 | Trilha da Kodak: Long Note Four, de Kevin MacLeod | Escolha do dono. CC BY 4.0: o crédito na descrição é obrigatório |
 | 2026-12-24 | Nova prévia da Kodak aprovada, com a voz Jeff e a trilha Long Note Four | Aprovação do dono depois de assistir aos 45 segundos. Substitui a aprovação feita com a voz Antonio |
+| 2026-12-24 | Mais fotos na segunda metade, sombra atrás das legendas e trava contra imagem provisória | O dono pediu para corrigir e lançar. A primeira montagem saiu com quadros cinza no lugar de 6 fotos |
 
 ## Revisão com o ChatGPT
 
