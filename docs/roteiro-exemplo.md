@@ -16,4 +16,4 @@ Por trás de cada grande marca existem decisões, disputas e apostas que quase n
 
 Neste arquivo, cada documento é uma pista. Uma carta, uma fotografia, um balanço de 1929... <!-- cartao: 1929 | O ano em que a bolsa de Nova York quebrou --> O que eles revelam nem sempre é o que as empresas gostariam de lembrar.
 
-Este é o "Arquivo dos Impérios".
+Estes são os "Arquivos do Império".

@@ -13,7 +13,7 @@ Alternativa: A ascensão e a queda da Kodak: ela inventou a câmera digital
 ```text
 A versão popular diz que a Kodak não viu o digital chegar. As fontes mostram o contrário: ela criou a primeira câmera digital portátil em 1975, investiu bilhões e chegou a liderar as vendas nos Estados Unidos. E caiu mesmo assim.
 
-Neste documentário, o Arquivo dos Impérios reconstrói a ascensão e a queda da empresa que ensinou o mundo a fotografar.
+Neste documentário, o canal Arquivos do Império reconstrói a ascensão e a queda da empresa que ensinou o mundo a fotografar.
 
 CAPÍTULOS
 00:00 O rosto que virou ruído
@@ -45,7 +45,7 @@ Todo império tem uma história. Nem todas foram contadas. Inscreva-se para abri
 ## Tags
 
 ```text
-kodak, história da kodak, queda da kodak, falência da kodak, george eastman, steven sasson, primeira câmera digital, história das empresas, documentário, documentário de negócios, ascensão e queda, kodachrome, fotografia, arquivo dos impérios
+kodak, história da kodak, queda da kodak, falência da kodak, george eastman, steven sasson, primeira câmera digital, história das empresas, documentário, documentário de negócios, ascensão e queda, kodachrome, fotografia, arquivos do império
 ```
 
 ## Configurações

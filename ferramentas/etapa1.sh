@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ARQUIVO DOS IMPERIOS - Etapa 1: inspecao do ambiente e estrutura inicial.
+# ARQUIVOS DO IMPERIO - Etapa 1: inspecao do ambiente e estrutura inicial.
 # Nao instala nada, nao apaga e nao sobrescreve arquivos existentes.
 # So escreve dentro da pasta do projeto. Repetir e seguro.
 set -u
@@ -52,7 +52,7 @@ novo(){
   else falha "nao consegui criar ${1#"$RAIZ"/}"; fi
 }
 
-diz "# Relatorio da Etapa 1 - Arquivo dos Imperios"
+diz "# Relatorio da Etapa 1 - Arquivos do Imperio"
 diz ""
 diz "## Sistema"
 diz "- Data: $(date '+%Y-%m-%d %H:%M')"
@@ -153,7 +153,7 @@ AMOSTRA="$RAIZ/previews/$EP/amostra-voz.mp3"
 if [ -s "$AMOSTRA" ]; then ok "amostra ja existia, mantida"
 elif command -v edge-tts >/dev/null 2>&1; then
   if edge-tts --voice "$VOZ" --rate=-8% --pitch=-6Hz \
-     --text "Todo império tem uma história. Nem todas foram contadas. Este é o Arquivo dos Impérios." \
+     --text "Todo império tem uma história. Nem todas foram contadas. Estes são os Arquivos do Império." \
      --write-media "$TA" >>"$LOG" 2>&1 && [ -s "$TA" ]; then
     cp "$TA" "$AMOSTRA" && ok "amostra criada: previews/$EP/amostra-voz.mp3"
   else falha "edge-tts nao gerou audio (internet? detalhes em logs/)"; fi
@@ -163,7 +163,7 @@ diz ""
 diz "## Arquivos do projeto"
 novo "$RAIZ/config/marca.json" <<'J'
 {
-  "nome": "ARQUIVO DOS IMPÉRIOS",
+  "nome": "ARQUIVOS DO IMPÉRIO",
   "assinatura": "DINHEIRO • PODER • NEGÓCIOS • HISTÓRIA",
   "slogan": "Todo império tem uma história. Nem todas foram contadas.",
   "selo": "PRODUÇÃO DOCUMENTAL",
@@ -195,7 +195,7 @@ novo "$RAIZ/assets/$EP/licencas.csv" <<'J'
 arquivo,titulo,autor,origem,link,licenca,credito_exigido,data_consulta
 J
 novo "$RAIZ/README.md" <<'J'
-# Arquivo dos Impérios
+# Arquivos do Império
 
 Produtora documental independente. Sem APIs pagas. Nada é publicado sem aprovação.
 
