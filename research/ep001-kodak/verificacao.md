@@ -1,0 +1,34 @@
+# Relatório de verificação: Kodak
+
+Consulta em 24/12/2026. A tabela completa está em [fontes.csv](fontes.csv).
+
+## Mitos que ficaram fora
+
+| O que se repete por aí | O que as fontes mostram |
+|---|---|
+| "A Kodak não viu o digital chegar" | Acompanhava a mudança e investiu por décadas (F06, F21, F27) |
+| "A direção disse: não conte a ninguém" | Frase não encontrada em nenhuma fonte consultada |
+| "Um estudo de 1981 deu dez anos de prazo à Kodak" | O estudo existe; o prazo de dez anos não foi confirmado |
+| "A Kodak perdia 60 dólares por câmera digital" | Só em fonte secundária; usamos o dado de Cambridge (F29) |
+| "A Kodak acabou" | Continua ativa e cresceu em 2026 (F37) |
+
+## Ainda por confirmar antes da gravação final
+
+Estes itens foram vistos só em trechos de busca:
+
+- **F18:** câmera da Kodak na Lunar Orbiter 1.
+- **F19:** participação de 90% e 85% em 1976. O roteiro atribui o dado a Harvard.
+- **F34:** bens, dívidas e funcionários em 2012.
+- **F36:** aviso de 2025 sobre a continuidade da empresa.
+
+## Contradições registradas
+
+- **Digital supera o filme:** 2002 no mundo (Cambridge) e 2003 nos EUA (NBC). Ficou fora do roteiro.
+- **Indenização da Polaroid:** 909 ou 909,5 milhões na sentença; 925 milhões pagos. O roteiro usa o valor pago.
+- **Segredo do protótipo:** há relato de que Sasson não podia mostrá-lo fora da empresa, mas a patente foi concedida em 1978 e é pública.
+
+## Decisões editoriais
+
+- A morte de Eastman é citada sem a causa. O tema exigiria contexto e pode limitar a monetização.
+- "Recuperação judicial" traduz o Chapter 11 para o público brasileiro. São processos parecidos, não iguais.
+- Willy Shih é citado com o cargo que teve, porque avalia uma área que ele mesmo dirigiu.
