@@ -15,7 +15,7 @@ O decreto mostrado na tela é uma transcrição, com esse aviso na imagem. Não 
 
 ## Recortes feitos à mão
 
-De `borracha-para-1913`, que é um par estereoscópico, usamos só o lado esquerdo. Em `ford-montagem-1923`, `ford-eixos-1923`, `ford-operarios-1924` e `ford-firestone-batatas-1921` foi cortada a borda do negativo ou do papel. Quem baixar de novo precisa repetir o corte.
+De `borracha-para-1913`, que é um par estereoscópico, usamos só o lado esquerdo. Em `ford-montagem-1923`, `ford-eixos-1923`, `ford-operarios-1924` e `ford-firestone-batatas-1921` foi cortada a borda do negativo ou do papel. Em `sementes-seringueira`, saiu a régua do pé. Quem baixar de novo precisa repetir o corte.
 
 ## Descartadas
 

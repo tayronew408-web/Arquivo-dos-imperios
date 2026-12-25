@@ -230,5 +230,14 @@ class Episodio(unittest.TestCase):
         return re.findall(r"black_start.*", r)
 
 
+class Sombra(unittest.TestCase):
+    def test_desenho_proprio_fica_sem_sombra(self):
+        cores = {"fundo": "#000000", "dourado": "#C6A15B", "branco": "#FFFFFF"}
+        d = m.Desenho(1280, 720, 30, cores)
+        cena = {"movimento": "parado", "inteira": False, "quadros": 10}
+        self.assertIn("255*0'", d.imagem({**cena, "arquivo": "desenho-a.jpg"}, 16 / 9))
+        self.assertNotIn("255*0'", d.imagem({**cena, "arquivo": "foto.jpg"}, 16 / 9))
+
+
 if __name__ == "__main__":
     unittest.main()

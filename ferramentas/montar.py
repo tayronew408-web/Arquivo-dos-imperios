@@ -237,10 +237,12 @@ class Desenho:
         z, x = {"aproximar": (f"1+0.1*{p}", cx), "afastar": (f"1.1-0.1*{p}", cx),
                 "esquerda": ("1.1", f"(iw-iw/zoom)*(1-{p})"), "direita": ("1.1", f"(iw-iw/zoom)*{p}"),
                 "parado": ("1", "0")}[mov]
+        # os desenhos próprios já têm fundo escuro; a sombra só apagaria o texto deles
+        sombra = "0" if cena["arquivo"].startswith("desenho-") else self.sombra()
         return (pre + f"format=yuv444p,zoompan=z='{z}':x='{x}':y='{cy}':d={n}"
                 f":s={self.w}x{self.h}:fps={self.fps},format=yuv420p[mov];"
                 f"color=black:s={self.w}x{self.h}:r={self.fps},trim=end_frame=1,format=yuva420p,"
-                f"geq=lum=0:cb=128:cr=128:a='255*{self.sombra()}'[sombra];"
+                f"geq=lum=0:cb=128:cr=128:a='255*{sombra}'[sombra];"
                 f"[mov][sombra]overlay=repeatlast=1,format=yuv420p[base]")
 
     def sombra(self):
