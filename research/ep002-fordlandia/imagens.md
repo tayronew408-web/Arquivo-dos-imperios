@@ -9,7 +9,7 @@ python3 ferramentas/baixar_imagens.py ep002-fordlandia
 - **A cidade:** 6 fotos de Fordlândia e 1 de Belterra, do Wikimedia Commons. As CC BY e CC BY-SA exigem crédito na descrição do vídeo.
 - **Seringueira:** 4 imagens do Wikimedia Commons. A seringueira do seringal fica na Tailândia; ela aparece quando o texto fala da Ásia.
 - **Wickham, Ford, fábrica e borracha em Belém:** 8 fotos da Biblioteca do Congresso dos EUA, com a indicação "No known restrictions on publication".
-- **Produção própria:** 13 desenhos, feitos por [ep002-fordlandia.js](../../ferramentas/desenhos/ep002-fordlandia.js). Já estão no repositório.
+- **Produção própria:** 13 desenhos, 6 deles também na vertical para os Shorts, feitos por [ep002-fordlandia.js](../../ferramentas/desenhos/ep002-fordlandia.js). Já estão no repositório.
 
 O decreto mostrado na tela é uma transcrição, com esse aviso na imagem. Não é uma foto do documento.
 

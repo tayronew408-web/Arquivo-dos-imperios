@@ -70,8 +70,25 @@ const D = {
   'mapa-1951': mapa('Maio de 1951', 'Borracha de Singapura chega a Santos', [['singapura', 'santos']], ['tapajos', 'singapura', 'santos']),
   'copas-mata': copas(7), 'copas-fileira': copas(200), 'copas-fungo': copas(200, true), colheita,
 };
+// Versões verticais, para os Shorts: o alto e o pé ficam livres para o gancho e a legenda
+const alto = corpo => pagina(`<style>body{width:1080px;height:1920px}</style>${corpo}`);
+const decretoV = (antes, valor, depois) => alto(`<div style="position:absolute;left:60px;right:60px;top:430px;height:840px;background:${C.branco};color:${C.preto};padding:46px 56px">
+<div style="text-align:center;font-size:50px;font-weight:bold">DECRETO-LEI Nº 8.440</div><div style="text-align:center;font-size:32px;margin:8px 0 24px">24 de dezembro de 1945</div>
+<p style="font-size:40px;line-height:1.45">${antes}</p><p style="font-size:72px;font-weight:bold;text-align:center;margin:30px -30px;background:#C6A15B66">${valor}</p><p style="font-size:40px;line-height:1.45">${depois}</p>
+<div style="position:absolute;left:0;right:0;bottom:22px;text-align:center;font-size:24px;color:#555">Transcrição do texto publicado pela Câmara</div></div>`);
+const copasV = (qtd, doente) => { const svg = copas(qtd, doente).match(/<svg[\s\S]*?<\/svg>/)[0].replace(/<svg[^>]*>/, `<svg viewBox="0 0 ${qtd === 7 ? 960 : 910} ${qtd === 7 ? 590 : 590}" preserveAspectRatio="xMidYMid slice" width="1000" height="640" style="position:absolute;left:40px;top:640px;border:4px solid ${C.ouro};background:#14251d">`);
+  const [t, u] = qtd === 7 ? ['Na mata', '7 seringueiras por acre, longe umas das outras'] : doente ? ['O fungo avança', 'De copa em copa'] : ['Em Fordlândia', '200 seringueiras no mesmo espaço'];
+  return alto(`<div class="t o" style="top:430px;font-size:76px;font-weight:bold">${t}</div><div class="t" style="top:545px;font-size:37px">${u}</div>${svg}<div class="t c" style="top:1296px;font-size:24px">Desenho ilustrativo de parte da área, visto de cima</div>`); };
+const mapaV = mapa('', '', [['tapajos', 'londres'], ['londres', 'ceilao'], ['londres', 'singapura']], ['tapajos', 'londres', 'ceilao', 'singapura']).match(/<svg[\s\S]*?<\/svg>/)[0]
+  .replace(/<svg[^>]*>/, '<svg viewBox="390 210 1190 822" width="1080" height="746" style="position:absolute;left:0;top:560px">');
+Object.assign(D, {
+  'decreto-preco-vertical': decretoV('Art. 2º A aquisição será [...] efetuada pelo preço já ajustado de', 'Cr$ 5.000.000,00', ''),
+  'decreto-custeio-vertical': decretoV('Art. 10. [...] correrão as despesas, até o máximo de', 'Cr$ 24.300.000,00', '[...] com o custeio, durante dois anos, do acervo adquirido'),
+  'copas-mata-vertical': copasV(7), 'copas-fileira-vertical': copasV(200), 'copas-fungo-vertical': copasV(200, true),
+  'mapa-ida-vertical': alto(`<div class="t o" style="top:430px;font-size:64px;font-weight:bold">1876: a árvore vai embora</div>${mapaV}<div class="t c" style="top:1296px;font-size:24px">Trajeto ilustrativo</div>`),
+});
 (async () => {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1920, height: 1080 } });
-  for (const [n, h] of Object.entries(D)) { await p.setContent(h); await p.screenshot({ path: path.join(saida, `desenho-${n}.jpg`), type: 'jpeg', quality: 88 }); }
+  for (const [n, h] of Object.entries(D)) { await p.setViewportSize(n.endsWith('vertical') ? { width: 1080, height: 1920 } : { width: 1920, height: 1080 }); await p.setContent(h); await p.screenshot({ path: path.join(saida, `desenho-${n}.jpg`), type: 'jpeg', quality: 88 }); }
   await b.close(); console.log(Object.keys(D).length + ' desenhos');
 })();
