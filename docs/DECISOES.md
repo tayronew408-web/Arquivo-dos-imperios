@@ -24,6 +24,7 @@
 | 2026-12-25 | Roteiro de Fordlândia aprovado pelo dono | A aprovação vale para o texto, não para a capa, a prévia nem o merge |
 | 2026-12-25 | Desenhos próprios guardados no repositório | São pequenos e nossos; mapas, conta e decreto diminuem as telas só de texto |
 | 2026-12-25 | Capa "O FUNGO VENCEU FORD" e prévia de Fordlândia aprovadas pelo dono | Libera o vídeo completo, não a publicação nem o merge |
+| 2026-12-25 | Vídeo completo e 4 Shorts de Fordlândia aprovados pelo dono | Aprovação depois de receber os arquivos; agendamento e merge têm autorização própria |
 
 ## Revisão com o ChatGPT
 
