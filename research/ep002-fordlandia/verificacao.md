@@ -26,11 +26,11 @@ Consulta em 25/12/2026. A tabela completa está em [fontes.csv](fontes.csv).
 - **Duração da revolta de 1930:** um a três dias. O roteiro não informa.
 - **Partida dos navios:** 1927 na FAPESP; agosto de 1928 no museu, que detalha os nomes e a carga. Usamos o museu.
 
-## Pendências antes da narração final
+## Itens que estavam pendentes
 
-- **F10, fungo ausente da Ásia:** visto em trechos da FAO e de artigos científicos; falta abrir a página.
-- **F40, importação atual de borracha:** visto em trechos de busca; falta abrir a página.
-- **F07, F08, F26, F35 e F36:** só em fonte secundária.
+- **F10, fungo ausente da Ásia:** confirmado na página da FAO: a doença não foi registrada em nenhum país produtor da Ásia e do Pacífico.
+- **F40, importação atual de borracha:** confirmado na página da CNN Brasil: de 40% a 50% do consumo.
+- **F07, F08, F26, F35 e F36:** continuam só em fonte secundária.
 
 ## Decisões editoriais
 

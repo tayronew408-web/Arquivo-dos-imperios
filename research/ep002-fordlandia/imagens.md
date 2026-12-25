@@ -1,36 +1,23 @@
-# Imagens candidatas: Fordlândia
+# Imagens: Fordlândia
 
-Nenhuma foi baixada ainda. A escolha final entra em `assets/ep002-fordlandia/licencas.csv` depois da aprovação do roteiro.
+Registro completo em [licencas.csv](../../assets/ep002-fordlandia/licencas.csv). Para baixar:
 
-## A cidade (Wikimedia Commons)
+```bash
+python3 ferramentas/baixar_imagens.py ep002-fordlandia
+```
 
-| Arquivo | Licença lida na página | Tamanho |
-|---|---|---|
-| Aerial View of Fordlandia, Brazil, 1934.jpg | Domínio público, segundo a página | 917 × 652 |
-| Fordlandia 2.JPG | CC BY-SA (1.0 a 3.0) | 2048 × 1536 |
-| FordlandiaHospitalDestroyed.jpg | CC BY 4.0 | 1024 × 682 |
-| FordlandiaMainWarehouse.jpg | CC BY 4.0 | 1024 × 682 |
-| Fordlandia.JPG | falta ler (site limitou o acesso) | |
-| Fordlandia - Escritorio local et allée de manguiers.JPG | falta ler (site limitou o acesso) | |
+- **A cidade:** 6 fotos de Fordlândia e 1 de Belterra, do Wikimedia Commons. As CC BY e CC BY-SA exigem crédito na descrição do vídeo.
+- **Seringueira:** 4 imagens do Wikimedia Commons. A seringueira do seringal fica na Tailândia; ela aparece quando o texto fala da Ásia.
+- **Wickham, Ford, fábrica e borracha em Belém:** 8 fotos da Biblioteca do Congresso dos EUA, com a indicação "No known restrictions on publication".
+- **Produção própria:** 13 desenhos, feitos por [ep002-fordlandia.js](../../ferramentas/desenhos/ep002-fordlandia.js). Já estão no repositório.
 
-As fotos CC exigem crédito na descrição do vídeo.
+O decreto mostrado na tela é uma transcrição, com esse aviso na imagem. Não é uma foto do documento.
 
-## Ford, borracha e fábrica (Biblioteca do Congresso dos EUA)
+## Recortes feitos à mão
 
-Direitos ainda não conferidos item a item:
+De `borracha-para-1913`, que é um par estereoscópico, usamos só o lado esquerdo. Em `ford-montagem-1923`, `ford-eixos-1923`, `ford-operarios-1924` e `ford-firestone-batatas-1921` foi cortada a borda do negativo ou do papel. Quem baixar de novo precisa repetir o corte.
 
-- Linha de montagem: 2007681027, 96525287, 2016797152, 2016817049, 2003652588
-- Ford com Edison e Firestone: 91732639, 92503798, 2016886216, 2011645209
-- Borracha embalada em Belém, 1913: 2002699644
-- Edifícios da Ford: buscar "Ford Motor Company factory"
+## Descartadas
 
-## Não usar
-
-- Fotos do museu The Henry Ford e da revista Life (visita de Vargas): sem licença livre confirmada.
-
-## Feitas por nós
-
-- Conta de Ford: painel com o valor subindo a cada etapa
-- Mapa da viagem da semente: Tapajós, Londres, Ásia, Tapajós, Santos
-- Recibo com o texto do decreto
-- Desenho das copas: afastadas na mata, encostadas na plantação
+- Linha de montagem de 1930 (96525287) e tratores Fordson de 1928 (2004678809): direitos não avaliados pela biblioteca.
+- Fotos do museu The Henry Ford e da revista Life: sem licença livre confirmada.

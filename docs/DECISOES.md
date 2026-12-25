@@ -20,6 +20,9 @@
 | 2026-12-24 | Mais fotos na segunda metade, sombra atrás das legendas e trava contra imagem provisória | O dono pediu para corrigir e lançar. A primeira montagem saiu com quadros cinza no lugar de 6 fotos |
 | 2026-12-24 | 4 Shorts redesenhados na vertical pelo próprio sistema | O dono pediu 3 ou 4 cortes. Não gasta créditos do Real Oficial, que recebe os vídeos prontos |
 | 2026-12-24 | A marca passa a se chamar Arquivos do Império | Escolha do dono, para ficar igual ao canal do YouTube. Já existe outro canal chamado Arquivo dos Impérios |
+| 2026-12-25 | Episódio 2: Fordlândia, contada pela seringueira e pela conta de Ford | Escolha do dono, que pediu algo diferente do que já existe sobre o tema |
+| 2026-12-25 | Roteiro de Fordlândia aprovado pelo dono | A aprovação vale para o texto, não para a capa, a prévia nem o merge |
+| 2026-12-25 | Desenhos próprios guardados no repositório | São pequenos e nossos; mapas, conta e decreto diminuem as telas só de texto |
 
 ## Revisão com o ChatGPT
 
