@@ -23,6 +23,7 @@
 | 2026-12-25 | Episódio 2: Fordlândia, contada pela seringueira e pela conta de Ford | Escolha do dono, que pediu algo diferente do que já existe sobre o tema |
 | 2026-12-25 | Roteiro de Fordlândia aprovado pelo dono | A aprovação vale para o texto, não para a capa, a prévia nem o merge |
 | 2026-12-25 | Desenhos próprios guardados no repositório | São pequenos e nossos; mapas, conta e decreto diminuem as telas só de texto |
+| 2026-12-25 | Capa "O FUNGO VENCEU FORD" e prévia de Fordlândia aprovadas pelo dono | Libera o vídeo completo, não a publicação nem o merge |
 
 ## Revisão com o ChatGPT
 
