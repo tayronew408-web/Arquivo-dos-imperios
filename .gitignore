@@ -22,6 +22,7 @@ previews/*/previa.json
 *.onnx.json
 # Exceção: peças da marca, pequenas e próprias
 !assets/marca/**
+!assets/*/desenho-*.jpg
 
 # Gerados a cada execução
 logs/*

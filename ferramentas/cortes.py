@@ -6,6 +6,7 @@
 
 Os trechos ficam em scripts/<ep>/cortes.json: a frase em que o corte começa e a frase em que
 termina, copiadas do roteiro. As cenas são redesenhadas na vertical, sem recortar o vídeo pronto.
+Se houver desenho-x-vertical.jpg ao lado de desenho-x.jpg, o corte usa a versão em pé.
 Nada é publicado.
 """
 import argparse
@@ -70,6 +71,16 @@ class Vertical(montar.Desenho):
                 f.append(self.texto(linha, 56, "white", 1340 + k * 76, ":borderw=7:bordercolor=black"
                                     f":enable='between(n,{max(a, 0)},{min(b, n) - 1})'"))
         return f
+
+
+def na_vertical(cenas, pasta_img):
+    """Troca o desenho pela versão em pé, quando existe: desenho-x.jpg por desenho-x-vertical.jpg."""
+    for c in cenas:
+        if c["tipo"] == "imagem":
+            em_pe = Path(c["arquivo"]).stem + "-vertical" + Path(c["arquivo"]).suffix
+            if (pasta_img / em_pe).is_file():
+                c["arquivo"] = em_pe
+    return cenas
 
 
 def achar_trecho(corte, capitulos, nomes, linha, pasta_voz):
@@ -149,7 +160,7 @@ def main(argv=None):
         uso.append({"tipo": "cartao", "titulo": marca["nome"], "texto": "Documentário completo no canal",
                     "inicio": fim - ini, "corte": True, "capitulo": "Convite", "convite": True})
         montar.em_quadros(uso, total, fps)
-        montar.conferir_imagens(uso, pasta_img)
+        montar.conferir_imagens(na_vertical(uso, pasta_img), pasta_img)
         partes = RAIZ / "renders" / ep / ".partes" / corte["nome"]
         desenho = type("Corte", (Vertical,), {"gancho": corte["gancho"]})
         prontos = montar.renderizar(uso, montar.estender(textos), pasta_img, partes, LARGURA, ALTURA, fps,

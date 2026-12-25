@@ -45,13 +45,25 @@ class Recorte(unittest.TestCase):
         self.assertEqual(legendas, [(0, 1, "a"), (2, 3, "b")])
 
 
-class Kodak(unittest.TestCase):
+class EmPe(unittest.TestCase):
+    def test_usa_a_versao_vertical_so_quando_existe(self):
+        with tempfile.TemporaryDirectory() as t:
+            (Path(t) / "desenho-a-vertical.jpg").touch()
+            cenas = [{"tipo": "imagem", "arquivo": "desenho-a.jpg"}, {"tipo": "imagem", "arquivo": "b.jpg"},
+                     {"tipo": "cartao", "titulo": "x"}]
+            self.assertEqual([x.get("arquivo") for x in c.na_vertical(cenas, Path(t))],
+                             ["desenho-a-vertical.jpg", "b.jpg", None])
+
+
+class Episodios(unittest.TestCase):
     def test_frases_dos_cortes_existem_no_roteiro(self):
-        pasta = RAIZ / "scripts/ep001-kodak"
-        textos = [t for _, t in n.ler_roteiro(pasta / "roteiro.md")]
-        for corte in json.loads((pasta / "cortes.json").read_text(encoding="utf-8")):
-            achados = [t for t in textos if corte["comeca"] in t and corte["termina"] in t]
-            self.assertEqual(len(achados), 1, corte["nome"])
+        arquivos = sorted((RAIZ / "scripts").glob("ep*/cortes.json"))
+        self.assertTrue(arquivos)
+        for arquivo in arquivos:
+            textos = [t for _, t in n.ler_roteiro(arquivo.parent / "roteiro.md")]
+            for corte in json.loads(arquivo.read_text(encoding="utf-8")):
+                achados = [t for t in textos if corte["comeca"] in t and corte["termina"] in t]
+                self.assertEqual(len(achados), 1, corte["nome"])
 
 
 if __name__ == "__main__":

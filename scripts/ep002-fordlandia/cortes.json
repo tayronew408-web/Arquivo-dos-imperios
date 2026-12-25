@@ -1,0 +1,30 @@
+[
+  {
+    "nome": "corte-1-duas-cidades",
+    "titulo": "O Brasil comprou 2 cidades de Ford no Natal",
+    "gancho": "Duas cidades, preço de nada",
+    "comeca": "Rio de Janeiro, véspera de Natal de 1945.",
+    "termina": "Manter custaria quase cinco vezes mais do que comprar."
+  },
+  {
+    "nome": "corte-2-sementes",
+    "titulo": "As 70 mil sementes que saíram do Brasil com uma mentira",
+    "gancho": "A mentira das 70 mil sementes",
+    "comeca": "Santarém, Pará, 1876.",
+    "termina": "viraram plantações imensas, organizadas, baratas."
+  },
+  {
+    "nome": "corte-3-revolta",
+    "titulo": "\"Não somos cachorros\": a revolta contra Ford na Amazônia",
+    "gancho": "A revolta do bandejão de Ford",
+    "comeca": "Dezembro de 1930.",
+    "termina": "O bom feijão voltou ao prato."
+  },
+  {
+    "nome": "corte-4-fungo",
+    "titulo": "O fungo que derrotou Henry Ford",
+    "gancho": "O fungo que derrotou Ford",
+    "comeca": "Na mata, crescem cerca de sete",
+    "termina": "um banquete para a doença."
+  }
+]
